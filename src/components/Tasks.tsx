@@ -1,3 +1,4 @@
+import { tr } from "../lang";
 import { FormEvent, useEffect, useState } from "react";
 import { addTask, moveTask, removeTask, setTaskDone, Task, todayTasks } from "../db/repo";
 import { taskIcon } from "../taskIcon";
@@ -29,20 +30,20 @@ export default function Tasks() {
   const act = (action: Promise<void>) => action.then(() => setOpen(null)).then(reload);
 
   return (
-    <section className="tasks" aria-label="Tes tâches du jour">
+    <section className="tasks" aria-label={tr("Tes tâches du jour")}>
       {shown.map((t) => (
         <article key={t.id} className={t.done_at ? "task glass done" : "task glass"}>
           <Check done={!!t.done_at} title={t.title} onToggle={() => setTaskDone(t.id, !t.done_at).then(reload)} />
           <img className="task-icon" src={taskIcon(t.title)} alt="" />
           <div>
             <h3>{t.title}</h3>
-            <p>{t.done_at ? "c’est fait, bravo" : "aujourd’hui"}</p>
+            <p>{t.done_at ? tr("c’est fait, bravo") : tr("aujourd’hui")}</p>
           </div>
           {!t.done_at && (
             <button
               className="dots"
               aria-expanded={open === t.id}
-              aria-label={`Déplacer ou retirer ${t.title}`}
+              aria-label={tr("Déplacer ou retirer {x}", { x: t.title })}
               onClick={() => setOpen(open === t.id ? null : t.id)}
             >
               ⋯
@@ -51,13 +52,13 @@ export default function Tasks() {
           {open === t.id && (
             <div className="choices">
               <button className="soft" onClick={() => act(moveTask(t.id, "week"))}>
-                Cette semaine
+                {tr("Cette semaine")}
               </button>
               <button className="soft" onClick={() => act(moveTask(t.id, "anytime"))}>
-                Quand tu veux
+                {tr("Quand tu veux")}
               </button>
               <button className="quiet" onClick={() => act(removeTask(t.id))}>
-                Retirer
+                {tr("Retirer")}
               </button>
             </div>
           )}
@@ -65,18 +66,18 @@ export default function Tasks() {
       ))}
       {tasks.length > 3 && (
         <p className="more glass" aria-live="polite">
-          {stored ? "Ajoutée ! Elle t’attend dans Tâches." : "D’autres sont rangées dans Tâches."}
+          {stored ? tr("Ajoutée ! Elle t’attend dans Tâches.") : tr("D’autres sont rangées dans Tâches.")}
         </p>
       )}
       <form className="add glass" onSubmit={add}>
         <input
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          placeholder="Une petite chose à faire…"
-          aria-label="Nouvelle tâche pour aujourd’hui"
+          placeholder={tr("Une petite chose à faire…")}
+          aria-label={tr("Nouvelle tâche pour aujourd’hui")}
           maxLength={80}
         />
-        <button className="plus" aria-label="Ajouter la tâche" title="Ajouter">
+        <button className="plus" aria-label={tr("Ajouter la tâche")} title={tr("Ajouter")}>
           +
         </button>
       </form>

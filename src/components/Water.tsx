@@ -1,3 +1,4 @@
+import { tr } from "../lang";
 import { useEffect, useState } from "react";
 import { addWater, waterCount } from "../db/repo";
 
@@ -20,10 +21,10 @@ export default function Water({ onDrink }: { onDrink?: () => void }) {
         <img className="full" src="/images/verre.png" alt="" style={{ clipPath: `inset(${empty}% 0 0 0)` }} />
       </div>
       <div>
-        <h3>Un verre d’eau</h3>
-        <p>{level === CLICKS_PER_GLASS ? "Un verre plein, c’est chouette." : "Tu peux boire quand tu veux."}</p>
+        <h3>{tr("Un verre d’eau")}</h3>
+        <p>{level === CLICKS_PER_GLASS ? tr("Un verre plein, c’est chouette.") : tr("Tu peux boire quand tu veux.")}</p>
         <button className="primary" onClick={() => addWater().then(waterCount).then(setCount).then(onDrink)}>
-          J’ai bu un verre 💧
+          {tr("J’ai bu un verre 💧")}
         </button>
       </div>
     </section>

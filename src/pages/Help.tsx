@@ -1,3 +1,4 @@
+import { tr } from "../lang";
 import { FormEvent, useEffect, useState } from "react";
 import Journal from "../components/Journal";
 import Notice from "../components/Notice";
@@ -22,30 +23,30 @@ export default function Help(props: { onBreathe: () => void; onZen: (from: ZenSt
     const clean = { name: person.name.trim(), contact: person.contact.trim() };
     await saveTrustedPerson(clean);
     setSaved(clean);
-    setMessage("C’est noté.");
+    setMessage(tr("C’est noté."));
   }
 
   return (
     <div className="help">
       <header>
-        <h1>Aide</h1>
-        <p>Prends seulement ce qui te fait du bien.</p>
+        <h1>{tr("Aide")}</h1>
+        <p>{tr("Prends seulement ce qui te fait du bien.")}</p>
       </header>
       <div className="help-side">
         <section className="panel glass">
-          <h3>Pour t’apaiser</h3>
+          <h3>{tr("Pour t’apaiser")}</h3>
           <button className="soft wide" onClick={props.onBreathe}>
-            Respirer avec la bulle
+            {tr("Respirer avec la bulle")}
           </button>
           <button className="soft wide" onClick={() => props.onZen("play")}>
-            Éclater des bulles
+            {tr("Éclater des bulles")}
           </button>
         </section>
         <form className="panel glass" onSubmit={save}>
-          <h3>Ma personne de confiance</h3>
+          <h3>{tr("Ma personne de confiance")}</h3>
           <input
-            aria-label="Son prénom"
-            placeholder="Son prénom"
+            aria-label={tr("Son prénom")}
+            placeholder={tr("Son prénom")}
             value={person.name}
             onChange={(e) => {
               setPerson({ ...person, name: e.target.value });
@@ -53,15 +54,15 @@ export default function Help(props: { onBreathe: () => void; onZen: (from: ZenSt
             }}
           />
           <input
-            aria-label="Comment la joindre"
-            placeholder="Comment la joindre (téléphone…)"
+            aria-label={tr("Comment la joindre")}
+            placeholder={tr("Comment la joindre (téléphone…)")}
             value={person.contact}
             onChange={(e) => {
               setPerson({ ...person, contact: e.target.value });
               setMessage("");
             }}
           />
-          <button className="soft">Garder</button>
+          <button className="soft">{tr("Garder")}</button>
           <p aria-live="polite">{message}</p>
         </form>
       </div>

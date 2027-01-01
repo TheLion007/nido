@@ -1,3 +1,4 @@
+import { chooseLang, lang, LANGS, locale, tr } from "../lang";
 import { invoke } from "@tauri-apps/api/core";
 import { useEffect, useRef, useState } from "react";
 import { getDb, inTauri } from "../db";
@@ -12,10 +13,10 @@ interface Folder {
 }
 
 const ANSWERS: Record<Check["state"], string> = {
-  latest: "Tu as la dernière version. Rien à faire.",
-  newer: "Une nouvelle version t’attend, quand tu voudras.",
-  none: "Aucune version publiée pour le moment.",
-  offline: "Impossible de vérifier pour l’instant. Nido marche très bien sans internet.",
+  latest: tr("Tu as la dernière version. Rien à faire."),
+  newer: tr("Une nouvelle version t’attend, quand tu voudras."),
+  none: tr("Aucune version publiée pour le moment."),
+  offline: tr("Impossible de vérifier pour l’instant. Nido marche très bien sans internet."),
 };
 
 export default function Settings() {
@@ -39,7 +40,7 @@ export default function Settings() {
       await what();
     } catch (e) {
       console.error(e);
-      setMessage(`Ça n’a pas marché : ${e instanceof Error ? e.message : e}. Tes données n’ont pas bougé.`);
+      setMessage(tr("Ça n’a pas marché : {x}. Tes données n’ont pas bougé.", { x: tr(e instanceof Error ? e.message : String(e)) }));
     } finally {
       setBusy(false);
     }
@@ -55,8 +56,8 @@ export default function Settings() {
       const contents = JSON.stringify(await makeBackup(), null, 1);
       const name = `nido-${today()}.json`;
       if (inTauri) {
-        const path = await invoke<string | null>("export_save", { name, contents });
-        if (path) setMessage(`Enregistré : ${path}`);
+        const path = await invoke<string | null>("export_save", { name, contents, title: tr("Enregistrer tes données"), filter: tr("Données Nido") });
+        if (path) setMessage(tr("Enregistré : {x}", { x: path }));
         return;
       }
       const link = document.createElement("a");
@@ -69,7 +70,7 @@ export default function Settings() {
   const chooseFile = () =>
     doing(async () => {
       if (!inTauri) return void file.current?.click();
-      const text = await invoke<string | null>("import_open");
+      const text = await invoke<string | null>("import_open", { title: tr("Reprendre des données"), filter: tr("Données Nido") });
       if (text) setIncoming(readBackup(text));
     });
 
@@ -84,7 +85,7 @@ export default function Settings() {
 
   const propose = (next: Folder | null) => {
     if (!next) return;
-    if (next.path === folder?.path) return setMessage("Tes données sont déjà rangées là.");
+    if (next.path === folder?.path) return setMessage(tr("Tes données sont déjà rangées là."));
     setTarget(next);
   };
 
@@ -104,34 +105,45 @@ export default function Settings() {
   return (
     <div className="settings">
       <header>
-        <h1>Paramètres</h1>
-        <p>Rien ne presse, tout reste chez toi.</p>
+        <h1>{tr("Paramètres")}</h1>
+        <p>{tr("Rien ne presse, tout reste chez toi.")}</p>
       </header>
       {message && <p className="glass note" role="status">{message}</p>}
 
       <section className="glass card">
-        <h2>Mises à jour</h2>
-        <p>Tu as Nido {VERSION}.</p>
+        <h2>{tr("Langue")}</h2>
+        <div className="row" role="group" aria-label={tr("Langue")}>
+          {LANGS.map((l) => (
+            <button key={l.id} lang={l.id} className={l.id === lang ? "primary" : "soft"} aria-pressed={l.id === lang} onClick={() => chooseLang(l.id)}>
+              {l.label}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section className="glass card">
+        <h2>{tr("Mises à jour")}</h2>
+        <p>{tr("Tu as Nido {x}.", { x: VERSION })}</p>
         <div className="row">
           <button className="primary" disabled={check === "searching"} onClick={search}>
-            {check === "searching" ? "Je regarde…" : "Vérifier s’il y a du nouveau"}
+            {check === "searching" ? tr("Je regarde…") : tr("Vérifier s’il y a du nouveau")}
           </button>
           {check && check !== "searching" && check.state === "newer" && (
             <button className="soft" onClick={() => (inTauri ? invoke("open_releases") : undefined)}>
-              Voir la version {check.version}
+              {tr("Voir la version {x}", { x: check.version })}
             </button>
           )}
         </div>
         {check && check !== "searching" && <p role="status">{ANSWERS[check.state]}</p>}
-        <small>Nido ne regarde que quand tu le demandes, et n’envoie rien sur toi.</small>
+        <small>{tr("Nido ne regarde que quand tu le demandes, et n’envoie rien sur toi.")}</small>
       </section>
 
       <section className="glass card">
-        <h2>Tes données</h2>
-        <p>Un fichier à garder au chaud, ou à emporter sur un autre ordinateur.</p>
+        <h2>{tr("Tes données")}</h2>
+        <p>{tr("Un fichier à garder au chaud, ou à emporter sur un autre ordinateur.")}</p>
         <div className="row">
-          <button className="primary" disabled={busy} onClick={exportData}>Exporter mes données</button>
-          <button className="soft" disabled={busy} onClick={chooseFile}>Importer un fichier</button>
+          <button className="primary" disabled={busy} onClick={exportData}>{tr("Exporter mes données")}</button>
+          <button className="soft" disabled={busy} onClick={chooseFile}>{tr("Importer un fichier")}</button>
           <input
             ref={file}
             type="file"
@@ -147,58 +159,59 @@ export default function Settings() {
         {incoming && (
           <div className="confirm">
             <p>
-              Ce fichier date du {new Date(incoming.exported_at).toLocaleDateString("fr-FR", { dateStyle: "long" })}. Il
-              remplacera ce qu’il y a dans Nido.
-              {inTauri && " Une copie de secours est faite juste avant."}
+              {tr("Ce fichier date du {x}. Il remplacera ce qu’il y a dans Nido.", {
+                x: new Date(incoming.exported_at).toLocaleDateString(locale, { dateStyle: "long" }),
+              })}
+              {inTauri && ` ${tr("Une copie de secours est faite juste avant.")}`}
             </p>
             <div className="row">
-              <button className="primary" disabled={busy} onClick={importData}>Remplacer mes données</button>
-              <button className="quiet" onClick={() => setIncoming(null)}>Garder comme c’est</button>
+              <button className="primary" disabled={busy} onClick={importData}>{tr("Remplacer mes données")}</button>
+              <button className="quiet" onClick={() => setIncoming(null)}>{tr("Garder comme c’est")}</button>
             </div>
           </div>
         )}
-        <small>Le journal intime reste chiffré dans le fichier : il faut toujours ton code.</small>
+        <small>{tr("Le journal intime reste chiffré dans le fichier : il faut toujours ton code.")}</small>
       </section>
 
       <section className="glass card">
-        <h2>Où sont rangées tes données</h2>
+        <h2>{tr("Où sont rangées tes données")}</h2>
         {folder ? (
           <>
             <p className="path">{folder.path}</p>
             <div className="row">
-              <button className="primary" disabled={busy} onClick={() => doing(async () => propose(await invoke("data_pick")))}>
-                Choisir un autre dossier
+              <button className="primary" disabled={busy} onClick={() => doing(async () => propose(await invoke("data_pick", { title: tr("Où ranger les données de Nido ?") })))}>
+                {tr("Choisir un autre dossier")}
               </button>
               {!folder.usual && (
                 <button className="soft" disabled={busy} onClick={() => doing(async () => propose(await invoke("data_usual")))}>
-                  Revenir au dossier habituel
+                  {tr("Revenir au dossier habituel")}
                 </button>
               )}
             </div>
           </>
         ) : (
-          <p>Le choix du dossier se fait dans l’application installée.</p>
+          <p>{tr("Le choix du dossier se fait dans l’application installée.")}</p>
         )}
         {target && (
           <div className="confirm">
             <p className="path">{target.path}</p>
             <p>
               {target.has_data
-                ? "Ce dossier contient déjà des données Nido. Lesquelles veux-tu ?"
-                : "Tes données y seront copiées, puis Nido redémarrera. L’ancien dossier reste tel quel."}
+                ? tr("Ce dossier contient déjà des données Nido. Lesquelles veux-tu ?")
+                : tr("Tes données y seront copiées, puis Nido redémarrera. L’ancien dossier reste tel quel.")}
             </p>
             <div className="row">
               <button className="primary" disabled={busy} onClick={() => move(false)}>
-                {target.has_data ? "Garder mes données actuelles" : "Copier et redémarrer"}
+                {target.has_data ? tr("Garder mes données actuelles") : tr("Copier et redémarrer")}
               </button>
               {target.has_data && (
-                <button className="soft" disabled={busy} onClick={() => move(true)}>Prendre celles du dossier</button>
+                <button className="soft" disabled={busy} onClick={() => move(true)}>{tr("Prendre celles du dossier")}</button>
               )}
-              <button className="quiet" onClick={() => setTarget(null)}>Annuler</button>
+              <button className="quiet" onClick={() => setTarget(null)}>{tr("Annuler")}</button>
             </div>
           </div>
         )}
-        <small>Les images ajoutées par toi restent dans « Mon dossier d’images ».</small>
+        <small>{tr("Les images ajoutées par toi restent dans « Mon dossier d’images ».")}</small>
       </section>
     </div>
   );

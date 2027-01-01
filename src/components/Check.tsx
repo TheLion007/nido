@@ -1,3 +1,4 @@
+import { tr } from "../lang";
 import { useState } from "react";
 
 /** Le rond à cocher. Quand une chose est faite : il rebondit et quelques pétales s'envolent. */
@@ -8,7 +9,7 @@ export default function Check({ done, title, onToggle }: { done: boolean; title:
       <button
         className="check"
         aria-pressed={done}
-        aria-label={done ? `Décocher ${title}` : `C’est fait : ${title}`}
+        aria-label={tr(done ? "Décocher {x}" : "C’est fait : {x}", { x: title })}
         onClick={() => {
           setCheer(!done);
           onToggle();

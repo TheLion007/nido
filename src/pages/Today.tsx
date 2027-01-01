@@ -1,3 +1,4 @@
+import { tr } from "../lang";
 import { ReactNode, useEffect, useState } from "react";
 import Movable from "../components/Movable";
 import WidgetPanel from "../components/WidgetPanel";
@@ -39,7 +40,7 @@ export default function Today(props: {
   const widgets: Record<WidgetId, ReactNode> = {
     speech: (
       <p className="speech glass">
-        {notes.length ? `Pour aujourd’hui, tu avais noté : ${notes.join(", ")}.` : "Tu commences par quoi ?"}
+        {notes.length ? tr("Pour aujourd’hui, tu avais noté : {x}.", { x: notes.join(", ") }) : tr("Tu commences par quoi ?")}
       </p>
     ),
     tasks: <Tasks />,
@@ -51,10 +52,10 @@ export default function Today(props: {
   return (
     <div className="today">
       <header>
-        <h1>Aujourd’hui</h1>
-        <p>Voici ce que tu as choisi pour aujourd’hui.</p>
+        <h1>{tr("Aujourd’hui")}</h1>
+        <p>{tr("Voici ce que tu as choisi pour aujourd’hui.")}</p>
         <button className="soft" aria-expanded={panel} onClick={() => setPanel(!panel)}>
-          Mes widgets
+          {tr("Mes widgets")}
         </button>
       </header>
       {panel && (

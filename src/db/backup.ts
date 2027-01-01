@@ -1,3 +1,4 @@
+import { tr } from "../lang";
 /**
  * Export et import de tes données : un seul fichier JSON, lisible, qui reste chez toi.
  * Le journal intime y reste chiffré : il faut toujours ton code pour le relire.
@@ -42,7 +43,7 @@ export function readBackup(text: string): Backup {
         )
       );
     });
-  if (!fine) throw new Error("ce fichier n'est pas un export de Nido");
+  if (!fine) throw new Error(tr("ce fichier n'est pas un export de Nido"));
   return data;
 }
 

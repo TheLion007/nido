@@ -1,93 +1,103 @@
 # Nido
 
-*doucement, à ton rythme*
+**English** · [Français](README.fr.md)
 
-Une appli de vie douce et zen pour Windows, pensée aussi pour les personnes autistes et TDAH.
-Un grand jardin 3D en pâte à modeler, et par-dessus, seulement ce dont tu as besoin.
+*gently, at your own pace*
 
-- Aucune heure imposée, aucun minuteur obligatoire.
-- Aucun score, aucune série, aucun pourcentage, pas de rouge, rien de culpabilisant.
-- Le jardin ne régresse jamais.
+A soft, calm life app for Windows, also designed with autistic and ADHD people in mind.
+A big modelling-clay 3D garden, and on top of it, only what you need.
 
-Gratuite et sans compte, sans clé d'API. Tes données restent sur ton ordinateur.
-Nido marche hors ligne ; seul le lecteur YouTube a besoin d'internet.
+- No imposed times, no required timer.
+- No score, no streak, no percentage, no red, nothing that makes you feel guilty.
+- The garden never goes backwards.
 
-![La page Aujourd'hui](docs/images/aujourdhui.jpg)
+Free, with no account and no API key. Your data stays on your computer.
+Nido works offline; only the YouTube player needs the internet.
 
-## En images
+Available in **English, French, Spanish and German**.
 
-| Le jardin | Acheter avec des graines |
+## A home page your way
+
+Show or hide widgets, put them wherever you like, stretch them, and pick one of four styles and six colours.
+
+| Clear glass | Cream, very readable |
 | --- | --- |
-| ![Le jardin](docs/images/jardin.jpg) | ![L'aperçu avant l'achat](docs/images/apercu.jpg) |
+| ![Home page in clear glass](docs/images/en/home-glass.jpg) | ![Home page in cream](docs/images/en/home-cream.jpg) |
 
-| Les tâches | Les paramètres |
+| Modelling clay | Quiet evening |
 | --- | --- |
-| ![Les tâches](docs/images/taches.jpg) | ![Les paramètres](docs/images/parametres.jpg) |
+| ![Home page in modelling clay](docs/images/en/home-clay.jpg) | ![Home page in quiet evening](docs/images/en/home-night.jpg) |
 
-Cinq décors : été, printemps, automne, hiver et japonais.
+![The My widgets panel](docs/images/en/home-widgets.jpg)
 
-![Les cinq décors](docs/images/decors.jpg)
+## Screenshots
 
-## Les pages
+| The garden | Buying with seeds |
+| --- | --- |
+| ![The garden](docs/images/en/garden.jpg) | ![Preview before buying](docs/images/en/preview.jpg) |
 
-- **Aujourd'hui** : trois tâches, un verre d'eau, ton humeur (jamais obligatoire), la respiration
-  et un chronomètre de projet facultatif.
-  Tu choisis les widgets affichés (« Mes widgets »), tu les poses où tu veux, tu les étires en largeur et en hauteur,
-  et tu prends le style et la couleur qui te vont. Les cartes de la page Tâches se déplacent aussi.
-- **Tâches** : Aujourd'hui, Cette semaine, Quand tu veux, et on glisse une tâche de l'un à l'autre. Nido propose un jour avec des règles
-  simples, sans IA.
-- **Agenda** : tes rendez-vous.
-- **Jardin** : chaque tâche faite donne une graine 🌱, et les graines achètent des objets (on les voit dans le jardin
-  avant). Cinq décors, seize objets chacun ; la rose blanche vient tout à la fin. Le jardin bouge
-  doucement (papillons, neige, pétales) ; « Animations » coupe tout.
-- **Quotidien** : eau, douche, rappel pour demain, ce que tu as fait.
-- **Bilan du mois** : temps de travail et de jeu, temps par projet, mois passés.
-- **Aide** : elle n'apparaît que les jours où tu choisis « angoissé » ou « pas bien ».
-  Respiration, bulles, journal intime et personne de confiance.
-- **Jardin zen** : toujours accessible en bas du menu.
-- **Paramètres** : vérifier s'il y a une nouvelle version, exporter et importer tes données,
-  choisir le dossier où elles sont rangées.
+| Tasks | Settings |
+| --- | --- |
+| ![Tasks](docs/images/en/tasks.jpg) | ![Settings](docs/images/en/settings.jpg) |
 
-Nido ne remplace pas une aide. N'hésite pas à contacter une personne de confiance.
+Five scenes: summer, spring, autumn, winter and Japanese.
 
-## Installer
+![The five scenes](docs/images/decors.jpg)
 
-Télécharge `Nido_0.2.0_x64-setup.exe` sur la page « Releases » de ce dépôt, puis lance-le.
-Nido est pour Windows ; la version mobile n'existe pas encore. L'installateur n'est pas signé : Windows peut afficher
-« Windows a protégé votre ordinateur » (« Informations complémentaires », puis « Exécuter quand même »).
-Nido utilise WebView2, déjà présent sur Windows 11 ; s'il manque, l'installateur le télécharge.
+## Pages
 
-Tes données sont dans `%APPDATA%\app.nido.desktop` (le fichier `nido.db`), ou dans le dossier choisi
-dans les Paramètres. Pour les sauvegarder, utilise « Exporter mes données ».
+- **Today**: three tasks, a glass of water, your mood (never required), breathing, and an optional project timer.
+- **Tasks**: Today, This week, Whenever you like; drag a task from one to another. Nido suggests a day with
+  simple rules, no AI.
+- **Calendar**: your appointments.
+- **Garden**: every finished task gives a seed 🌱, and seeds buy objects (you see them in the garden first).
+  Five scenes, sixteen objects each; the white rose comes at the very end. The garden moves gently
+  (butterflies, snow, petals); "Animations" turns it all off.
+- **Daily life**: water, shower, a reminder for tomorrow, what you did.
+- **Month in review**: work and play time, time per project, past months.
+- **Help**: it only appears on days when you pick "anxious" or "not great".
+  Breathing, bubbles, a private journal and a trusted person.
+- **Zen garden**: always at the bottom of the menu.
+- **Settings**: language, check for a new version, export and import your data, choose where it is stored.
 
-## Serveur et version mobile
+Nido does not replace real help. Please reach out to someone you trust.
 
-Nido ne se synchronise pas encore. [docs/serveur.md](docs/serveur.md) explique comment préparer un serveur
-pour la future version mobile, et ce qui restera à écrire.
+## Install
 
-## Le journal intime
+Download `Nido_0.3.0_x64-setup.exe` from this repository's "Releases" page and run it.
+Nido is for Windows; there is no mobile version yet. The installer is not signed: Windows may show
+"Windows protected your PC" ("More info", then "Run anyway").
+Nido uses WebView2, already present on Windows 11; if it is missing, the installer downloads it.
 
-Il est chiffré sur ton ordinateur (AES-GCM, clé tirée de ton code par PBKDF2) et n'est envoyé nulle part.
-Le code n'est enregistré nulle part : **si tu l'oublies, tes pages ne peuvent plus être relues.**
-Les autres données (tâches, agenda, humeur…) ne sont pas chiffrées.
+Your data is in `%APPDATA%\app.nido.desktop` (the `nido.db` file), or in the folder chosen in Settings.
+To back it up, use "Export my data".
 
-## Le jardin
+## Server and mobile version
 
-Les prix en graines se changent dans `src/garden/catalog.ts` (`PRICES`).
-Les cinq décors sont livrés avec l'appli (`src/assets/decors`). Pour remplacer une image ou ajouter
-des objets et des décors, dépose des images dans le dossier ouvert par « Mon dossier d'images »
-(page Jardin) : voir `LISTE-IMAGES.md`.
+Nido does not sync yet. [docs/server.md](docs/server.md) explains how to prepare a server for the future
+mobile version, and what is still to be written.
 
-Les fonds 3D se régénèrent avec Blender 4.4 :
+## The private journal
+
+It is encrypted on your computer (AES-GCM, key derived from your code with PBKDF2) and never sent anywhere.
+The code is stored nowhere: **if you forget it, your pages can no longer be read.**
+Other data (tasks, calendar, mood…) is not encrypted.
+
+## The garden
+
+Seed prices are set in `src/garden/catalog.ts` (`PRICES`).
+The five scenes ship with the app (`src/assets/decors`). To replace an image or add objects and scenes,
+drop images into the folder opened by "My image folder" (Garden page): see `LISTE-IMAGES.md` (in French).
+
+The 3D backgrounds are rendered with Blender 4.4:
 
 ```powershell
 blender -b --factory-startup -P outils/jardin3d/rendre.py -- fond ete
 ```
 
-## Développer
+## Development
 
-Il faut [Node.js](https://nodejs.org), [Rust](https://rustup.rs), les outils C++ de Visual Studio
-et le SDK Windows.
+You need [Node.js](https://nodejs.org), [Rust](https://rustup.rs), the Visual Studio C++ tools and the Windows SDK.
 
 ```powershell
 npm install
@@ -97,22 +107,30 @@ npm install
 npm run tauri dev
 ```
 
-Fabriquer l'installateur (il sort dans `src-tauri/target/release/bundle/nsis`) :
+Build the installer (output in `src-tauri/target/release/bundle/nsis`):
 
 ```powershell
 npm run tauri build
 ```
 
-Pour un aperçu dans le navigateur, sans Rust : `npm run dev`, puis http://localhost:1420.
-Les données de cet aperçu sont séparées de celles de l'appli.
+For a browser preview without Rust: `npm run dev`, then http://localhost:1420.
+That preview's data is separate from the app's.
 
-## Organisation
+## Languages
 
-- `src/pages`, `src/components` : l'interface (React, TypeScript)
-- `src/garden` : le jardin
-- `src/db` : les données
-- `src-tauri` : l'appli Windows (Tauri 2) et le schéma SQLite
-- `outils/jardin3d` : la fabrication des images 3D (`scene.py` rend les objets dans leur décor)
+Every sentence is in `src/lang/texts.txt`, one line per sentence: French, English, Spanish, German.
+To fix a translation, change the line. The app starts in your computer's language, otherwise in English.
 
-Chaque enregistrement a un identifiant unique, une date de modification et une suppression douce,
-pour permettre une synchronisation plus tard.
+## Layout
+
+- `src/pages`, `src/components`: the interface (React, TypeScript)
+- `src/garden`: the garden
+- `src/db`: the data
+- `src-tauri`: the Windows app (Tauri 2) and the SQLite schema
+- `outils/jardin3d`: 3D image production (`scene.py` renders objects inside their scene)
+
+Every record has a unique id, a modification date and a soft delete, so that sync can be added later.
+
+## Licence
+
+[MIT](LICENSE)

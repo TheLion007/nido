@@ -1,12 +1,13 @@
+import { tr } from "./lang";
 import { getSetting, setSetting } from "./db/repo";
 
 /** Ce que tu choisis pour l’accueil : les widgets affichés, leur place et leur style. */
 export const WIDGETS = [
-  { id: "tasks", label: "Mes tâches du jour" },
-  { id: "timer", label: "Ton temps de projet" },
-  { id: "water", label: "Le verre d’eau" },
-  { id: "mood", label: "Mon humeur" },
-  { id: "speech", label: "La petite phrase" },
+  { id: "tasks", label: tr("Mes tâches du jour") },
+  { id: "timer", label: tr("Ton temps de projet") },
+  { id: "water", label: tr("Le verre d’eau") },
+  { id: "mood", label: tr("Mon humeur") },
+  { id: "speech", label: tr("La petite phrase") },
 ] as const;
 
 export type WidgetId = (typeof WIDGETS)[number]["id"];
@@ -60,10 +61,10 @@ export async function loadLayout(key: string, layout: Layout): Promise<Layout> {
 export const saveLayout = (key: string, layout: Layout) => setSetting(key, JSON.stringify(layout));
 
 export const STYLES = [
-  { id: "verre", label: "Verre clair" },
-  { id: "creme", label: "Crème, très lisible" },
-  { id: "argile", label: "Pâte à modeler" },
-  { id: "nuit", label: "Soir tranquille" },
+  { id: "verre", label: tr("Verre clair") },
+  { id: "creme", label: tr("Crème, très lisible") },
+  { id: "argile", label: tr("Pâte à modeler") },
+  { id: "nuit", label: tr("Soir tranquille") },
 ] as const;
 
 export type Style = (typeof STYLES)[number]["id"];
@@ -75,12 +76,12 @@ export const applyStyle = (style: Style) => {
 export const currentStyle = () => (document.documentElement.dataset.style ?? "verre") as Style;
 
 export const TINTS = [
-  { id: "", label: "Naturel", color: "#c4d98c" },
-  { id: "rose", label: "Rose", color: "#f4b9c9" },
-  { id: "peche", label: "Pêche", color: "#f7c59b" },
-  { id: "jaune", label: "Jaune", color: "#f4dc84" },
-  { id: "bleu", label: "Bleu", color: "#a8d1ea" },
-  { id: "lavande", label: "Lavande", color: "#cbbcea" },
+  { id: "", label: tr("Naturel"), color: "#c4d98c" },
+  { id: "rose", label: tr("Rose"), color: "#f4b9c9" },
+  { id: "peche", label: tr("Pêche"), color: "#f7c59b" },
+  { id: "jaune", label: tr("Jaune"), color: "#f4dc84" },
+  { id: "bleu", label: tr("Bleu"), color: "#a8d1ea" },
+  { id: "lavande", label: tr("Lavande"), color: "#cbbcea" },
 ] as const;
 
 export type Tint = (typeof TINTS)[number]["id"];

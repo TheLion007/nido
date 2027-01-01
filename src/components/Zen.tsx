@@ -1,3 +1,4 @@
+import { tr } from "../lang";
 import { useEffect, useState } from "react";
 import { addFeeling } from "../db/repo";
 import { BreathBubble } from "./Breathing";
@@ -24,23 +25,23 @@ export default function Zen({ from = "breathe", onClose }: { from?: ZenStep; onC
   }
 
   return (
-    <div className={`zen ${step === "look" ? "clear" : ""} ${step === "play" ? "playing" : ""}`} role="dialog" aria-modal="true" aria-label="Jardin zen">
+    <div className={`zen ${step === "look" ? "clear" : ""} ${step === "play" ? "playing" : ""}`} role="dialog" aria-modal="true" aria-label={tr("Jardin zen")}>
       {step === "play" && <ZenDecor />}
       <button className="soft leave" onClick={onClose}>
-        Revenir à Nido
+        {tr("Revenir à Nido")}
       </button>
 
       <div className="zen-middle">
         {step === "breathe" && (
           <>
-            <h2>Respirons, si tu veux.</h2>
+            <h2>{tr("Respirons, si tu veux.")}</h2>
             <BreathBubble />
             <div className="row">
               <button className="primary" onClick={() => setStep("play")}>
-                Passer aux bulles
+                {tr("Passer aux bulles")}
               </button>
               <button className="soft" onClick={() => setStep("look")}>
-                Juste regarder le jardin
+                {tr("Juste regarder le jardin")}
               </button>
             </div>
           </>
@@ -49,24 +50,24 @@ export default function Zen({ from = "breathe", onClose }: { from?: ZenStep; onC
         {step === "look" && (
           <div className="row look">
             <button className="soft" onClick={() => setStep("play")}>
-              Éclater des bulles
+              {tr("Éclater des bulles")}
             </button>
             <button className="soft" onClick={() => setStep("breathe")}>
-              Respirer
+              {tr("Respirer")}
             </button>
           </div>
         )}
 
         {step === "play" && (
           <>
-            <h2>Éclate les bulles, comme tu veux.</h2>
+            <h2>{tr("Éclate les bulles, comme tu veux.")}</h2>
             <Bubbles />
             <div className="row">
               <button className="primary" onClick={() => setStep("rate")}>
-                Continuer quand je veux
+                {tr("Continuer quand je veux")}
               </button>
               <button className="soft" onClick={() => setStep("breathe")}>
-                Respirer encore
+                {tr("Respirer encore")}
               </button>
             </div>
           </>
@@ -74,9 +75,9 @@ export default function Zen({ from = "breathe", onClose }: { from?: ZenStep; onC
 
         {step === "rate" && (
           <>
-            <h2>Comment tu te sens, là, de 1 à 10 ?</h2>
-            <p>Il n’y a pas de bonne réponse.</p>
-            <div className="row ratings" role="group" aria-label="De 1 à 10">
+            <h2>{tr("Comment tu te sens, là, de 1 à 10 ?")}</h2>
+            <p>{tr("Il n’y a pas de bonne réponse.")}</p>
+            <div className="row ratings" role="group" aria-label={tr("De 1 à 10")}>
               {Array.from({ length: 10 }, (_, i) => (
                 <button key={i} className="soft" onClick={() => rate(i + 1)}>
                   {i + 1}
@@ -84,21 +85,21 @@ export default function Zen({ from = "breathe", onClose }: { from?: ZenStep; onC
               ))}
             </div>
             <button className="quiet" onClick={() => setStep("thanks")}>
-              Je préfère ne pas noter
+              {tr("Je préfère ne pas noter")}
             </button>
           </>
         )}
 
         {step === "thanks" && (
           <>
-            <h2>Merci d’avoir pris ce moment.</h2>
-            <p>Quoi que tu ressentes, c’est d’accord.</p>
+            <h2>{tr("Merci d’avoir pris ce moment.")}</h2>
+            <p>{tr("Quoi que tu ressentes, c’est d’accord.")}</p>
             <div className="row">
               <button className="primary" onClick={onClose}>
-                Revenir à Nido
+                {tr("Revenir à Nido")}
               </button>
               <button className="soft" onClick={() => setStep("breathe")}>
-                Rester encore
+                {tr("Rester encore")}
               </button>
             </div>
           </>

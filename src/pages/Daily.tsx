@@ -1,3 +1,4 @@
+import { tr } from "../lang";
 import { FormEvent, useEffect, useState } from "react";
 import Water from "../components/Water";
 import { addDays } from "../days";
@@ -16,12 +17,12 @@ import {
 
 /** Volontairement vague : pas de compte de jours. */
 function showerText(at: Date | null): string {
-  if (!at) return "Quand tu veux.";
+  if (!at) return tr("Quand tu veux.");
   const day = today(at);
-  const moment = at.getHours() < 12 ? "matin" : at.getHours() < 18 ? "après-midi" : "soir";
-  if (day === today()) return moment === "après-midi" ? "Cet après-midi" : `Ce ${moment}`;
-  if (day === addDays(-1)) return `Hier ${moment}`;
-  return "Il y a quelques jours";
+  const part = at.getHours() < 12 ? 0 : at.getHours() < 18 ? 1 : 2;
+  if (day === today()) return tr(["Ce matin", "Cet après-midi", "Ce soir"][part]);
+  if (day === addDays(-1)) return tr(["Hier matin", "Hier après-midi", "Hier soir"][part]);
+  return tr("Il y a quelques jours");
 }
 
 export default function Daily() {
@@ -39,9 +40,9 @@ export default function Daily() {
     setTomorrow(await reminders(addDays(1)));
     setDone([
       ...tasks.map((t) => t.title),
-      ...(water > 0 ? ["De l’eau"] : []),
-      ...(at && today(at) === today() ? ["Une douche"] : []),
-      ...projects.map((name) => `Du temps sur ${name}`),
+      ...(water > 0 ? [tr("De l’eau")] : []),
+      ...(at && today(at) === today() ? [tr("Une douche")] : []),
+      ...projects.map((name) => tr("Du temps sur {x}", { x: name })),
     ]);
   }
   useEffect(() => {
@@ -60,45 +61,45 @@ export default function Daily() {
   return (
     <div className="daily">
       <header>
-        <h1>Ton quotidien</h1>
-        <p>Les petites choses qui te font du bien.</p>
+        <h1>{tr("Ton quotidien")}</h1>
+        <p>{tr("Les petites choses qui te font du bien.")}</p>
       </header>
       <p className="speech glass">
-        {done.length ? "Tu as déjà fait de belles choses aujourd’hui." : "Chaque petite chose compte."}
+        {done.length ? tr("Tu as déjà fait de belles choses aujourd’hui.") : tr("Chaque petite chose compte.")}
       </p>
       <Water onDrink={reload} />
       <section className="panel glass shower">
-        <h3>Ta dernière douche</h3>
+        <h3>{tr("Ta dernière douche")}</h3>
         <img src="/images/douche.png" alt="" />
         <p>{showerText(shower)}</p>
         <button className="soft" onClick={() => addShower().then(reload)}>
-          Je viens de me doucher 💧
+          {tr("Je viens de me doucher 💧")}
         </button>
       </section>
       <form className="panel glass" onSubmit={keep}>
-        <h3>Ton rappel pour demain</h3>
+        <h3>{tr("Ton rappel pour demain")}</h3>
         <input
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder="Écris ton rappel…"
-          aria-label="Rappel pour demain"
+          placeholder={tr("Écris ton rappel…")}
+          aria-label={tr("Rappel pour demain")}
           maxLength={120}
         />
-        <button className="primary">Garder ce rappel</button>
+        <button className="primary">{tr("Garder ce rappel")}</button>
         <ul>
           {tomorrow.map((r) => (
             <li key={r.id}>
               <span>{r.text}</span>
               <button type="button" className="quiet" onClick={() => removeReminder(r.id).then(reload)}>
-                Retirer
+                {tr("Retirer")}
               </button>
             </li>
           ))}
         </ul>
       </form>
       <section className="panel glass">
-        <h3>Ce que tu as fait aujourd’hui</h3>
-        {done.length === 0 && <p>Ça viendra, à ton rythme.</p>}
+        <h3>{tr("Ce que tu as fait aujourd’hui")}</h3>
+        {done.length === 0 && <p>{tr("Ça viendra, à ton rythme.")}</p>}
         <ul>
           {done.map((label, i) => (
             <li key={i}>

@@ -586,3 +586,6 @@ input::placeholder { color: #4d5f3d; }
   100% { opacity: 0; transform: rotate(var(--a)) translateY(-110px) rotate(calc(-1 * var(--a))) scale(1.1); }
 }
 .still .party { display: none; }
+
+/* Les mots longs (allemand, espagnol…) se coupent proprement. */
+.object strong, .menu .item span { hyphens: auto; overflow-wrap: anywhere; min-width: 0; }

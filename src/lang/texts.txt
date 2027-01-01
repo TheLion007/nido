@@ -1,0 +1,450 @@
+# Une ligne par phrase : français | english | español | deutsch.
+# Le français est la clé : c'est la phrase écrite dans le code. {x} est remplacé par sa valeur.
+Aujourd’hui|Today|Hoy|Heute
+Tâches|Tasks|Tareas|Aufgaben
+Agenda|Calendar|Agenda|Termine
+Jardin|Garden|Jardín|Garten
+Quotidien|Daily life|Día a día|Alltag
+Bilan du mois|Month in review|Resumen del mes|Monatsrückblick
+Aide|Help|Ayuda|Hilfe
+Menu principal|Main menu|Menú principal|Hauptmenü
+doucement, à ton rythme|gently, at your own pace|poco a poco, a tu ritmo|ganz sacht, in deinem Tempo
+Aller au jardin|Go to the garden|Ir al jardín|Zum Garten
+{n} graine à planter|seed to plant|semilla por plantar|Samen zum Pflanzen
+{n} graines à planter|seeds to plant|semillas por plantar|Samen zum Pflanzen
+Petit à petit, ça pousse.|Little by little, it grows.|Poco a poco, crece.|Nach und nach wächst es.
+Accéder à mon jardin zen|Go to my zen garden|Ir a mi jardín zen|Zu meinem Zen-Garten
+⚙️ Paramètres|⚙️ Settings|⚙️ Ajustes|⚙️ Einstellungen
+Animations|Animations|Animaciones|Animationen
+angoissé|anxious|con ansiedad|ängstlich
+pas bien|not great|mal|nicht gut
+moyen|so-so|regular|geht so
+bien|good|bien|gut
+très bien|very good|muy bien|sehr gut
+Comment tu te sens ?|How are you feeling?|¿Cómo te sientes?|Wie fühlst du dich?
+Seulement si tu en as envie.|Only if you feel like it.|Solo si te apetece.|Nur wenn du magst.
+Respirer un moment|Breathe for a moment|Respirar un momento|Kurz durchatmen
+C’est d’accord de ne pas aller bien. Un coin plus doux t’attend, si tu veux.|It’s okay not to be okay. A softer corner is waiting, if you like.|Está bien no estar bien. Un rincón más suave te espera, si quieres.|Es ist okay, wenn es dir nicht gut geht. Eine sanftere Ecke wartet, wenn du magst.
+Voir l’Aide|Open Help|Ver la Ayuda|Zur Hilfe
+Un verre d’eau|A glass of water|Un vaso de agua|Ein Glas Wasser
+Un verre plein, c’est chouette.|A full glass, lovely.|Un vaso lleno, qué bien.|Ein volles Glas, schön.
+Tu peux boire quand tu veux.|Drink whenever you like.|Bebe cuando quieras.|Trink, wann du magst.
+J’ai bu un verre 💧|I drank a glass 💧|He bebido un vaso 💧|Ich habe getrunken 💧
+Inspire doucement…|Breathe in gently…|Inspira suavemente…|Atme sanft ein…
+Expire tranquillement…|Breathe out slowly…|Espira con calma…|Atme ruhig aus…
+Respiration|Breathing|Respiración|Atmen
+Revenir au jardin|Back to the garden|Volver al jardín|Zurück zum Garten
+Éclater une bulle|Pop a bubble|Explotar una burbuja|Eine Blase platzen lassen
+Couper le son|Mute the sound|Quitar el sonido|Ton aus
+Remettre le son|Turn the sound on|Activar el sonido|Ton an
+Décocher {x}|Untick {x}|Desmarcar {x}|{x} wieder öffnen
+C’est fait : {x}|Done: {x}|Hecho: {x}|Erledigt: {x}
+Une graine pour ton jardin|A seed for your garden|Una semilla para tu jardín|Ein Samen für deinen Garten
+Nido ne remplace pas une aide. N’hésite pas à contacter une personne de confiance.|Nido does not replace real help. Please reach out to someone you trust.|Nido no sustituye a la ayuda profesional. No dudes en contactar con alguien de confianza.|Nido ersetzt keine Hilfe. Melde dich ruhig bei einem Menschen, dem du vertraust.
+Pour toi : {x}.|For you: {x}.|Para ti: {x}.|Für dich: {x}.
+Tes tâches du jour|Your tasks for today|Tus tareas de hoy|Deine Aufgaben für heute
+c’est fait, bravo|done, well done|hecho, bravo|geschafft, bravo
+aujourd’hui|today|hoy|heute
+demain|tomorrow|mañana|morgen
+Déplacer ou retirer {x}|Move or remove {x}|Mover o quitar {x}|{x} verschieben oder entfernen
+Cette semaine|This week|Esta semana|Diese Woche
+cette semaine|this week|esta semana|diese Woche
+Quand tu veux|Whenever you like|Cuando quieras|Wann du magst
+quand tu veux|whenever you like|cuando quieras|wann du magst
+Quand tu veux.|Whenever you like.|Cuando quieras.|Wann du magst.
+Retirer|Remove|Quitar|Entfernen
+Ajoutée ! Elle t’attend dans Tâches.|Added! It’s waiting for you in Tasks.|¡Añadida! Te espera en Tareas.|Hinzugefügt! Sie wartet in Aufgaben.
+D’autres sont rangées dans Tâches.|More are tucked away in Tasks.|Hay más guardadas en Tareas.|Weitere liegen in Aufgaben.
+Une petite chose à faire…|A little thing to do…|Una cosita que hacer…|Eine kleine Sache…
+Nouvelle tâche pour aujourd’hui|New task for today|Nueva tarea para hoy|Neue Aufgabe für heute
+Ajouter la tâche|Add the task|Añadir la tarea|Aufgabe hinzufügen
+Ajouter|Add|Añadir|Hinzufügen
+Mes widgets|My widgets|Mis widgets|Meine Widgets
+Sur mon accueil|On my home page|En mi inicio|Auf meiner Startseite
+Sans l’humeur, la page Aide ne sera pas proposée.|Without the mood card, the Help page won’t be offered.|Sin el estado de ánimo, no se ofrecerá la página de Ayuda.|Ohne Stimmungskarte wird die Hilfe-Seite nicht angeboten.
+Style|Style|Estilo|Stil
+Couleur|Colour|Color|Farbe
+Attrape un widget pour le déplacer, tire un bord ou un coin pour changer sa taille.|Grab a widget to move it, pull an edge or a corner to resize it.|Arrastra un widget para moverlo, tira de un borde o una esquina para cambiar su tamaño.|Zieh ein Widget, um es zu verschieben, oder an Rand oder Ecke, um die Größe zu ändern.
+Remettre à leur place|Put them back|Volver a su sitio|Zurücksetzen
+C’est bon|All good|Listo|Passt so
+Mes tâches du jour|My tasks for today|Mis tareas de hoy|Meine Aufgaben für heute
+Ton temps de projet|Your project time|Tu tiempo de proyecto|Deine Projektzeit
+Le verre d’eau|Glass of water|El vaso de agua|Das Wasserglas
+Mon humeur|My mood|Mi ánimo|Meine Stimmung
+La petite phrase|The little note|La frasecita|Der kleine Satz
+Verre clair|Clear glass|Cristal claro|Klares Glas
+Crème, très lisible|Cream, very readable|Crema, muy legible|Creme, sehr gut lesbar
+Pâte à modeler|Modelling clay|Plastilina|Knete
+Soir tranquille|Quiet evening|Noche tranquila|Ruhiger Abend
+Naturel|Natural|Natural|Natur
+Rose|Pink|Rosa|Rosa
+Pêche|Peach|Melocotón|Pfirsich
+Jaune|Yellow|Amarillo|Gelb
+Bleu|Blue|Azul|Blau
+Lavande|Lavender|Lavanda|Lavendel
+💼 Travail|💼 Work|💼 Trabajo|💼 Arbeit
+🎮 Jeu|🎮 Play|🎮 Juego|🎮 Spiel
+travail|work|trabajo|Arbeit
+jeu|play|juego|Spiel
++ Choisir un projet|+ Choose a project|+ Elegir un proyecto|+ Projekt wählen
+Nouveau projet ? Son nom|New project? Its name|¿Proyecto nuevo? Su nombre|Neues Projekt? Sein Name
+Nom du nouveau projet|Name of the new project|Nombre del nuevo proyecto|Name des neuen Projekts
+C’est plutôt|It’s more like|Es más bien|Es ist eher
+C’est parti|Let’s go|Vamos|Los geht’s
+❚❚ Pause|❚❚ Pause|❚❚ Pausa|❚❚ Pause
+▶ Commencer|▶ Start|▶ Empezar|▶ Starten
+Connecter YouTube|Connect YouTube|Conectar YouTube|YouTube verbinden
+Musique YouTube|YouTube music|Música de YouTube|YouTube-Musik
+Ta musique|Your music|Tu música|Deine Musik
+Réduire|Minimise|Minimizar|Einklappen
+Colle un lien YouTube|Paste a YouTube link|Pega un enlace de YouTube|YouTube-Link einfügen
+Lien d’une vidéo ou d’une playlist YouTube|Link to a YouTube video or playlist|Enlace a un vídeo o lista de YouTube|Link zu einem YouTube-Video oder einer Playlist
+Écouter|Listen|Escuchar|Anhören
+Je ne reconnais pas ce lien. Essaie avec l’adresse d’une vidéo ou d’une playlist.|I don’t recognise this link. Try the address of a video or a playlist.|No reconozco este enlace. Prueba con la dirección de un vídeo o una lista.|Diesen Link kenne ich nicht. Versuch die Adresse eines Videos oder einer Playlist.
+YouTube a besoin d’internet. Le reste de Nido marche sans.|YouTube needs the internet. The rest of Nido works without it.|YouTube necesita internet. El resto de Nido funciona sin él.|YouTube braucht Internet. Der Rest von Nido geht ohne.
+Lecteur YouTube|YouTube player|Reproductor de YouTube|YouTube-Player
+Arrêter la musique|Stop the music|Parar la música|Musik stoppen
+Jardin zen|Zen garden|Jardín zen|Zen-Garten
+Revenir à Nido|Back to Nido|Volver a Nido|Zurück zu Nido
+Respirons, si tu veux.|Let’s breathe, if you like.|Respiremos, si quieres.|Lass uns atmen, wenn du magst.
+Passer aux bulles|On to the bubbles|Pasar a las burbujas|Weiter zu den Blasen
+Juste regarder le jardin|Just watch the garden|Solo mirar el jardín|Nur den Garten ansehen
+Éclater des bulles|Pop bubbles|Explotar burbujas|Blasen platzen lassen
+Respirer|Breathe|Respirar|Atmen
+Éclate les bulles, comme tu veux.|Pop the bubbles, any way you like.|Explota las burbujas como quieras.|Lass die Blasen platzen, wie du magst.
+Continuer quand je veux|Continue when I want|Seguir cuando quiera|Weiter, wenn ich will
+Respirer encore|Breathe again|Respirar otra vez|Noch einmal atmen
+Comment tu te sens, là, de 1 à 10 ?|How do you feel right now, from 1 to 10?|¿Cómo te sientes ahora, del 1 al 10?|Wie fühlst du dich gerade, von 1 bis 10?
+Il n’y a pas de bonne réponse.|There is no right answer.|No hay respuesta correcta.|Es gibt keine richtige Antwort.
+De 1 à 10|From 1 to 10|Del 1 al 10|Von 1 bis 10
+Je préfère ne pas noter|I’d rather not rate it|Prefiero no puntuar|Ich möchte nicht bewerten
+Merci d’avoir pris ce moment.|Thank you for taking this moment.|Gracias por tomarte este momento.|Danke, dass du dir den Moment genommen hast.
+Quoi que tu ressentes, c’est d’accord.|Whatever you feel is okay.|Sientas lo que sientas, está bien.|Was immer du fühlst, ist okay.
+Rester encore|Stay a little longer|Quedarme un poco más|Noch etwas bleiben
+Choisis au moins 4 caractères.|Choose at least 4 characters.|Elige al menos 4 caracteres.|Wähle mindestens 4 Zeichen.
+Les deux codes sont différents. Tu peux les réécrire.|The two codes are different. You can type them again.|Los dos códigos son distintos. Puedes escribirlos otra vez.|Die beiden Codes sind verschieden. Du kannst sie neu eingeben.
+Ce n’est pas ce code. Tu peux réessayer, sans te presser.|That’s not the code. Try again, no rush.|No es ese código. Puedes volver a intentarlo, sin prisa.|Das ist nicht der Code. Versuch es noch einmal, ohne Eile.
+Le journal n’a pas pu s’ouvrir. Tu peux réessayer.|The journal couldn’t open. You can try again.|No se ha podido abrir el diario. Puedes volver a intentarlo.|Das Tagebuch ließ sich nicht öffnen. Versuch es noch einmal.
+Bravo, tout est à toi, pas de stress.|Well done, it’s all yours, no stress.|Bravo, todo es tuyo, sin estrés.|Bravo, alles gehört dir, kein Stress.
+Ta page n’est pas encore gardée. Ton texte reste là.|Your page isn’t saved yet. Your text stays here.|Tu página aún no se ha guardado. Tu texto sigue aquí.|Deine Seite ist noch nicht gespeichert. Dein Text bleibt hier.
+Mon journal intime|My private journal|Mi diario íntimo|Mein Tagebuch
+Il est fermé à clé. Écris ton code pour l’ouvrir.|It’s locked. Type your code to open it.|Está cerrado con llave. Escribe tu código para abrirlo.|Es ist abgeschlossen. Gib deinen Code ein.
+Choisis un code. Il reste sur ton ordinateur. Si tu l’oublies, personne ne pourra relire tes pages, même pas Nido.|Choose a code. It stays on your computer. If you forget it, nobody can read your pages again, not even Nido.|Elige un código. Se queda en tu ordenador. Si lo olvidas, nadie podrá volver a leer tus páginas, ni siquiera Nido.|Wähle einen Code. Er bleibt auf deinem Computer. Wenn du ihn vergisst, kann niemand deine Seiten mehr lesen, auch Nido nicht.
+Mon code|My code|Mi código|Mein Code
+Le même code, encore une fois|The same code again|El mismo código otra vez|Denselben Code noch einmal
+Un instant…|One moment…|Un momento…|Einen Moment…
+Ouvrir|Open|Abrir|Öffnen
+Créer mon journal|Create my journal|Crear mi diario|Tagebuch anlegen
+Fermer à clé|Lock|Cerrar con llave|Abschließen
+Ma page du jour|Today’s page|Mi página de hoy|Meine Seite für heute
+Écris ce que tu veux, ou rien du tout.|Write whatever you like, or nothing at all.|Escribe lo que quieras, o nada.|Schreib, was du magst, oder gar nichts.
+Garder cette page|Keep this page|Guardar esta página|Seite behalten
+Effacer pour de bon|Erase for good|Borrar del todo|Endgültig löschen
+Garder|Keep|Guardar|Behalten
+Effacer|Erase|Borrar|Löschen
+Tire pour élargir|Pull to widen|Tira para ensanchar|Ziehen zum Verbreitern
+Tire pour allonger|Pull to lengthen|Tira para alargar|Ziehen zum Verlängern
+Tire pour changer la taille|Pull to resize|Tira para cambiar el tamaño|Ziehen für die Größe
+{x} : flèches pour déplacer, Maj et flèches pour la taille|{x}: arrows to move, Shift and arrows to resize|{x}: flechas para mover, Mayús y flechas para el tamaño|{x}: Pfeile zum Bewegen, Umschalt und Pfeile für die Größe
+C’est noté.|Noted.|Anotado.|Notiert.
+Prends seulement ce qui te fait du bien.|Take only what feels good to you.|Toma solo lo que te siente bien.|Nimm nur, was dir guttut.
+Pour t’apaiser|To calm down|Para calmarte|Zum Runterkommen
+Respirer avec la bulle|Breathe with the bubble|Respirar con la burbuja|Mit der Blase atmen
+Ma personne de confiance|My trusted person|Mi persona de confianza|Meine Vertrauensperson
+Son prénom|Their first name|Su nombre|Vorname
+Comment la joindre|How to reach them|Cómo contactar|Wie erreichbar
+Comment la joindre (téléphone…)|How to reach them (phone…)|Cómo contactar (teléfono…)|Wie erreichbar (Telefon…)
+Ton agenda|Your calendar|Tu agenda|Deine Termine
+Tes rendez-vous, bien rangés.|Your appointments, neatly kept.|Tus citas, bien ordenadas.|Deine Termine, schön sortiert.
+Noter un rendez-vous|Add an appointment|Anotar una cita|Termin eintragen
+Quoi ?|What?|¿Qué?|Was?
+Docteur|Doctor|Médico|Arzt
+Quel jour ?|Which day?|¿Qué día?|An welchem Tag?
+Une heure, si tu veux|A time, if you like|Una hora, si quieres|Eine Uhrzeit, wenn du magst
+Un petit mot, si tu veux|A little note, if you like|Una notita, si quieres|Eine Notiz, wenn du magst
+Garder ce rendez-vous|Keep this appointment|Guardar esta cita|Termin behalten
+Rendez-vous à venir|Upcoming appointments|Próximas citas|Kommende Termine
+À venir|Coming up|Próximamente|Demnächst
+Rien de noté. C’est tranquille.|Nothing noted. All quiet.|Nada anotado. Todo tranquilo.|Nichts notiert. Alles ruhig.
+Cacher les passés|Hide past ones|Ocultar las pasadas|Vergangene ausblenden
+Voir les passés|Show past ones|Ver las pasadas|Vergangene anzeigen
+{day}, à {time}|{day} at {time}|{day} a las {time}|{day} um {time} Uhr
+Ce matin|This morning|Esta mañana|Heute Morgen
+Cet après-midi|This afternoon|Esta tarde|Heute Nachmittag
+Ce soir|This evening|Esta noche|Heute Abend
+Hier matin|Yesterday morning|Ayer por la mañana|Gestern Morgen
+Hier après-midi|Yesterday afternoon|Ayer por la tarde|Gestern Nachmittag
+Hier soir|Yesterday evening|Ayer por la noche|Gestern Abend
+Il y a quelques jours|A few days ago|Hace unos días|Vor ein paar Tagen
+De l’eau|Some water|Agua|Wasser
+Une douche|A shower|Una ducha|Eine Dusche
+Du temps sur {x}|Time on {x}|Tiempo en {x}|Zeit für {x}
+Ton quotidien|Your daily life|Tu día a día|Dein Alltag
+Les petites choses qui te font du bien.|The little things that do you good.|Las pequeñas cosas que te sientan bien.|Die kleinen Dinge, die dir guttun.
+Tu as déjà fait de belles choses aujourd’hui.|You’ve already done lovely things today.|Ya has hecho cosas bonitas hoy.|Du hast heute schon Schönes geschafft.
+Chaque petite chose compte.|Every little thing counts.|Cada cosita cuenta.|Jede Kleinigkeit zählt.
+Ta dernière douche|Your last shower|Tu última ducha|Deine letzte Dusche
+Je viens de me doucher 💧|I just showered 💧|Acabo de ducharme 💧|Ich habe gerade geduscht 💧
+Ton rappel pour demain|Your reminder for tomorrow|Tu recordatorio para mañana|Deine Erinnerung für morgen
+Écris ton rappel…|Write your reminder…|Escribe tu recordatorio…|Schreib deine Erinnerung…
+Rappel pour demain|Reminder for tomorrow|Recordatorio para mañana|Erinnerung für morgen
+Garder ce rappel|Keep this reminder|Guardar el recordatorio|Erinnerung behalten
+Ce que tu as fait aujourd’hui|What you did today|Lo que has hecho hoy|Was du heute getan hast
+Ça viendra, à ton rythme.|It will come, at your own pace.|Ya llegará, a tu ritmo.|Das kommt noch, in deinem Tempo.
+un petit instant|a little moment|un ratito|ein kurzer Moment
+rien de noté|nothing noted|nada anotado|nichts notiert
+Tu as donné du temps à ce qui compte pour toi. Bravo.|You gave time to what matters to you. Well done.|Has dado tiempo a lo que te importa. Bravo.|Du hast dem Zeit gegeben, was dir wichtig ist. Bravo.
+Chaque moment noté ici est à toi. Bravo.|Every moment noted here is yours. Well done.|Cada momento anotado aquí es tuyo. Bravo.|Jeder Moment hier gehört dir. Bravo.
+Travailler et jouer, les deux ont leur place. Bravo à toi.|Work and play both have their place. Good for you.|Trabajar y jugar, los dos tienen su sitio. Bien por ti.|Arbeiten und Spielen haben beide ihren Platz. Gut gemacht.
+Aucun temps noté pour ce mois, et c’est très bien comme ça. Tu as le droit d’aller à ton rythme.|No time noted this month, and that is perfectly fine. You’re allowed to go at your own pace.|Nada de tiempo anotado este mes, y está muy bien así. Tienes derecho a ir a tu ritmo.|Diesen Monat keine Zeit notiert, und das ist völlig in Ordnung. Du darfst dein eigenes Tempo gehen.
+Ton temps|Your time|Tu tiempo|Deine Zeit
+Travail|Work|Trabajo|Arbeit
+Jeu|Play|Juego|Spiel
+Par projet|By project|Por proyecto|Nach Projekt
+Les autres mois|Other months|Otros meses|Andere Monate
+Choisir un mois|Choose a month|Elegir un mes|Monat wählen
+Tes tâches|Your tasks|Tus tareas|Deine Aufgaben
+Place-les où tu veux, quand tu veux.|Put them wherever you like, whenever you like.|Colócalas donde quieras, cuando quieras.|Leg sie, wohin und wann du magst.
+La proposition|The suggestion|La propuesta|Der Vorschlag
+Je te propose {moment} pour « {x} ». Ça te va ?|I suggest {moment} for “{x}”. Does that work?|Te propongo {moment} para «{x}». ¿Te parece bien?|Ich schlage {moment} für „{x}“ vor. Passt das?
+Oui, {x}|Yes, {x}|Sí, {x}|Ja, {x}
+Finalement non|Actually, no|Al final no|Doch nicht
+Écris une petite chose, je te propose un moment.|Write a little thing, and I’ll suggest a moment.|Escribe una cosita y te propongo un momento.|Schreib eine Kleinigkeit, ich schlage einen Zeitpunkt vor.
+Ajouter une tâche|Add a task|Añadir una tarea|Aufgabe hinzufügen
+Nouvelle tâche|New task|Nueva tarea|Neue Aufgabe
++ Ajouter une tâche|+ Add a task|+ Añadir una tarea|+ Aufgabe hinzufügen
+Ajouter une tâche : {x}|Add a task: {x}|Añadir una tarea: {x}|Aufgabe hinzufügen: {x}
+Écris, puis Entrée|Write, then press Enter|Escribe y pulsa Intro|Schreiben, dann Enter
+Nouvelle tâche : {x}|New task: {x}|Nueva tarea: {x}|Neue Aufgabe: {x}
+{n} graine|{n} seed|{n} semilla|{n} Samen
+{n} graines|{n} seeds|{n} semillas|{n} Samen
+dans ton jardin|in your garden|en tu jardín|in deinem Garten
+La rose blanche se plante tout à la fin, quand le reste du décor est là.|The white rose is planted at the very end, once the rest of the scene is there.|La rosa blanca se planta al final, cuando el resto del escenario ya está.|Die weiße Rose kommt ganz zum Schluss, wenn alles andere da ist.
+Il te manque {x}. Rien ne presse.|You still need {x}. No rush.|Te faltan {x}. No hay prisa.|Dir fehlen noch {x}. Keine Eile.
+Il coûte {x}, tu en as {n}.|It costs {x}, you have {n}.|Cuesta {x}, tienes {n}.|Es kostet {x}, du hast {n}.
+Acheter · 🌱 {n}|Buy · 🌱 {n}|Comprar · 🌱 {n}|Kaufen · 🌱 {n}
+Pas maintenant|Not now|Ahora no|Nicht jetzt
+Psst… il ne manque plus que la rose blanche.|Psst… only the white rose is missing now.|Psst… solo falta la rosa blanca.|Psst… jetzt fehlt nur noch die weiße Rose.
+Un jour, quand tout sera là, on plantera une rose blanche, toi et moi.|One day, when everything is here, we’ll plant a white rose, you and I.|Un día, cuando esté todo, plantaremos una rosa blanca, tú y yo.|Eines Tages, wenn alles da ist, pflanzen wir eine weiße Rose, du und ich.
+Ce décor attend ses objets : dépose des images dans son dossier « objets ».|This scene is waiting for its objects: drop images into its “objets” folder.|Este escenario espera sus objetos: pon imágenes en su carpeta «objets».|Diese Szene wartet auf Objekte: leg Bilder in ihren Ordner „objets“.
+Ce décor est complet. Garde-le comme ça, ou passe à un autre.|This scene is complete. Keep it like this, or move on to another.|Este escenario está completo. Déjalo así o pasa a otro.|Diese Szene ist vollständig. Lass sie so oder wechsle zu einer anderen.
+Ce décor est complet. Il reste comme tu l’as fait.|This scene is complete. It stays the way you made it.|Este escenario está completo. Se queda como lo has hecho.|Diese Szene ist vollständig. Sie bleibt, wie du sie gestaltet hast.
+🌱 Tu as {x}. Chaque tâche faite en donne une. Touche un objet pour le voir.|🌱 You have {x}. Every finished task gives one. Tap an object to see it.|🌱 Tienes {x}. Cada tarea hecha da una. Toca un objeto para verlo.|🌱 Du hast {x}. Jede erledigte Aufgabe gibt einen. Tipp ein Objekt an, um es zu sehen.
+Ton jardin|Your garden|Tu jardín|Dein Garten
+Il pousse avec toi, et il ne recule jamais.|It grows with you, and it never goes backwards.|Crece contigo y nunca retrocede.|Er wächst mit dir und geht nie zurück.
+Catalogue|Catalogue|Catálogo|Katalog
+Décors|Scenes|Escenarios|Szenen
+Mon dossier d’images|My image folder|Mi carpeta de imágenes|Mein Bilderordner
+Objets précédents|Previous objects|Objetos anteriores|Vorherige Objekte
+Objets suivants|Next objects|Objetos siguientes|Nächste Objekte
+Tu as la dernière version. Rien à faire.|You have the latest version. Nothing to do.|Tienes la última versión. No hay que hacer nada.|Du hast die neueste Version. Nichts zu tun.
+Une nouvelle version t’attend, quand tu voudras.|A new version is waiting, whenever you like.|Hay una versión nueva, cuando quieras.|Eine neue Version wartet, wann du magst.
+Aucune version publiée pour le moment.|No published version for now.|Por ahora no hay ninguna versión publicada.|Zurzeit ist keine Version veröffentlicht.
+Impossible de vérifier pour l’instant. Nido marche très bien sans internet.|Can’t check right now. Nido works fine without the internet.|Ahora no se puede comprobar. Nido funciona muy bien sin internet.|Gerade nicht prüfbar. Nido läuft auch ohne Internet gut.
+Ça n’a pas marché : {x}. Tes données n’ont pas bougé.|That didn’t work: {x}. Your data hasn’t moved.|No ha funcionado: {x}. Tus datos siguen igual.|Das hat nicht geklappt: {x}. Deine Daten sind unverändert.
+ce fichier n'est pas un export de Nido|this file is not a Nido export|este archivo no es una exportación de Nido|diese Datei ist kein Nido-Export
+ce dossier est déjà utilisé|this folder is already in use|esta carpeta ya está en uso|dieser Ordner wird schon benutzt
+aucune donnée dans ce dossier|no data in this folder|no hay datos en esta carpeta|keine Daten in diesem Ordner
+Enregistré : {x}|Saved: {x}|Guardado: {x}|Gespeichert: {x}
+Tes données sont déjà rangées là.|Your data is already stored there.|Tus datos ya están ahí.|Deine Daten liegen schon dort.
+Paramètres|Settings|Ajustes|Einstellungen
+Rien ne presse, tout reste chez toi.|No rush, everything stays with you.|Sin prisa, todo se queda contigo.|Keine Eile, alles bleibt bei dir.
+Langue|Language|Idioma|Sprache
+Mises à jour|Updates|Actualizaciones|Updates
+Tu as Nido {x}.|You have Nido {x}.|Tienes Nido {x}.|Du hast Nido {x}.
+Je regarde…|Looking…|Mirando…|Ich schaue nach…
+Vérifier s’il y a du nouveau|Check for something new|Comprobar si hay novedades|Nach Neuem suchen
+Voir la version {x}|See version {x}|Ver la versión {x}|Version {x} ansehen
+Nido ne regarde que quand tu le demandes, et n’envoie rien sur toi.|Nido only checks when you ask, and sends nothing about you.|Nido solo comprueba cuando lo pides y no envía nada sobre ti.|Nido schaut nur nach, wenn du es willst, und sendet nichts über dich.
+Tes données|Your data|Tus datos|Deine Daten
+Un fichier à garder au chaud, ou à emporter sur un autre ordinateur.|A file to keep safe, or to take to another computer.|Un archivo para guardar o llevar a otro ordenador.|Eine Datei zum Aufheben oder für einen anderen Computer.
+Exporter mes données|Export my data|Exportar mis datos|Daten exportieren
+Importer un fichier|Import a file|Importar un archivo|Datei importieren
+Ce fichier date du {x}. Il remplacera ce qu’il y a dans Nido.|This file is from {x}. It will replace what is in Nido.|Este archivo es del {x}. Sustituirá lo que hay en Nido.|Diese Datei ist vom {x}. Sie ersetzt, was in Nido ist.
+Une copie de secours est faite juste avant.|A backup copy is made just before.|Justo antes se hace una copia de seguridad.|Vorher wird eine Sicherungskopie erstellt.
+Remplacer mes données|Replace my data|Sustituir mis datos|Meine Daten ersetzen
+Garder comme c’est|Keep as it is|Dejar como está|So lassen
+Le journal intime reste chiffré dans le fichier : il faut toujours ton code.|The journal stays encrypted in the file: your code is always needed.|El diario sigue cifrado en el archivo: siempre hace falta tu código.|Das Tagebuch bleibt in der Datei verschlüsselt: dein Code ist immer nötig.
+Où sont rangées tes données|Where your data is stored|Dónde están tus datos|Wo deine Daten liegen
+Choisir un autre dossier|Choose another folder|Elegir otra carpeta|Anderen Ordner wählen
+Revenir au dossier habituel|Back to the usual folder|Volver a la carpeta habitual|Zum üblichen Ordner zurück
+Le choix du dossier se fait dans l’application installée.|The folder is chosen in the installed app.|La carpeta se elige en la aplicación instalada.|Den Ordner wählt man in der installierten App.
+Ce dossier contient déjà des données Nido. Lesquelles veux-tu ?|This folder already has Nido data. Which do you want?|Esta carpeta ya tiene datos de Nido. ¿Cuáles quieres?|Dieser Ordner enthält schon Nido-Daten. Welche möchtest du?
+Tes données y seront copiées, puis Nido redémarrera. L’ancien dossier reste tel quel.|Your data will be copied there, then Nido will restart. The old folder stays as it is.|Tus datos se copiarán allí y Nido se reiniciará. La carpeta antigua queda igual.|Deine Daten werden dorthin kopiert, dann startet Nido neu. Der alte Ordner bleibt unverändert.
+Garder mes données actuelles|Keep my current data|Conservar mis datos actuales|Meine jetzigen Daten behalten
+Copier et redémarrer|Copy and restart|Copiar y reiniciar|Kopieren und neu starten
+Prendre celles du dossier|Use the folder’s data|Usar los de la carpeta|Die aus dem Ordner nehmen
+Annuler|Cancel|Cancelar|Abbrechen
+Les images ajoutées par toi restent dans « Mon dossier d’images ».|Images you added stay in “My image folder”.|Las imágenes que añadiste siguen en «Mi carpeta de imágenes».|Deine eigenen Bilder bleiben in „Mein Bilderordner“.
+Où ranger les données de Nido ?|Where should Nido keep its data?|¿Dónde guardar los datos de Nido?|Wo soll Nido die Daten speichern?
+Enregistrer tes données|Save your data|Guardar tus datos|Daten speichern
+Reprendre des données|Load data|Recuperar datos|Daten laden
+Données Nido|Nido data|Datos de Nido|Nido-Daten
+Je ne trouve plus le dossier de tes données. Une clé ou un disque débranché ?|I can’t find your data folder. An unplugged USB stick or drive?|No encuentro la carpeta de tus datos. ¿Un USB o un disco desconectado?|Ich finde deinen Datenordner nicht. Ein Stick oder Laufwerk abgezogen?
+Réessayer|Try again|Reintentar|Erneut versuchen
+Nido n’arrive pas à ouvrir ses données. Ferme puis relance l’appli.|Nido can’t open its data. Close the app and start it again.|Nido no puede abrir sus datos. Cierra la aplicación y vuelve a abrirla.|Nido kann seine Daten nicht öffnen. Schließ die App und starte sie neu.
+Pour aujourd’hui, tu avais noté : {x}.|For today, you had noted: {x}.|Para hoy habías anotado: {x}.|Für heute hattest du notiert: {x}.
+Tu commences par quoi ?|What will you start with?|¿Por dónde empiezas?|Womit fängst du an?
+Voici ce que tu as choisi pour aujourd’hui.|Here is what you chose for today.|Esto es lo que has elegido para hoy.|Das hast du dir für heute ausgesucht.
+Été|Summer|Verano|Sommer
+Automne|Autumn|Otoño|Herbst
+Hiver|Winter|Invierno|Winter
+Printemps|Spring|Primavera|Frühling
+Japonais|Japanese|Japonés|Japanisch
+C’est planté ! {x}|Planted! {x}|¡Plantado! {x}|Eingepflanzt! {x}
+Oh, du nouveau pour le jardin !|Oh, something new for the garden!|¡Oh, algo nuevo para el jardín!|Oh, etwas Neues für den Garten!
+Rrrr… rrrr…|Purrr… purrr…|Rrrr… rrrr…|Schnurr… schnurr…
+# ---- les objets du jardin
+Abeille|Bee|Abeja|Biene
+Arrosoir fleuri|Flowery watering can|Regadera florida|Blumengießkanne
+Bain d’oiseaux|Bird bath|Baño para pájaros|Vogeltränke
+Balançoire|Swing|Columpio|Schaukel
+Bambous|Bamboo|Bambú|Bambus
+Banc|Bench|Banco|Bank
+Banc d’automne|Autumn bench|Banco de otoño|Herbstbank
+Bassin des carpes|Koi pond|Estanque de carpas|Koi-Teich
+Bonhomme de neige|Snowman|Muñeco de nieve|Schneemann
+Bonsaï|Bonsai|Bonsái|Bonsai
+Brouette|Wheelbarrow|Carretilla|Schubkarre
+Brouette de courges|Pumpkin barrow|Carretilla de calabazas|Kürbiskarre
+Cabane à oiseaux|Bird house|Casita para pájaros|Vogelhäuschen
+Cadeaux|Presents|Regalos|Geschenke
+Canetons|Ducklings|Patitos|Entenküken
+Carillon|Wind chime|Campanilla de viento|Windspiel
+Cerf-volant|Kite|Cometa|Drachen
+Cerisier en pot|Potted cherry tree|Cerezo en maceta|Kirschbäumchen
+Cerisier|Cherry tree|Cerezo|Kirschbaum
+Champignons|Mushrooms|Setas|Pilze
+Champignons rouges|Red mushrooms|Setas rojas|Fliegenpilze
+Chat porte-bonheur|Lucky cat|Gato de la suerte|Glückskatze
+Chocolat chaud|Hot chocolate|Chocolate caliente|Heiße Schokolade
+Citrouilles|Pumpkins|Calabazas|Kürbisse
+Coccinelle|Ladybird|Mariquita|Marienkäfer
+Écureuil|Squirrel|Ardilla|Eichhörnchen
+Épouvantail|Scarecrow|Espantapájaros|Vogelscheuche
+Feuilles qui volent|Flying leaves|Hojas al viento|Fliegende Blätter
+Flocons|Snowflakes|Copos de nieve|Schneeflocken
+Fontaine|Fountain|Fuente|Brunnen
+Grenouille|Frog|Rana|Frosch
+Grue|Crane|Grulla|Kranich
+Hamac|Hammock|Hamaca|Hängematte
+Hérisson|Hedgehog|Erizo|Igel
+Hibou|Owl|Búho|Eule
+Igloo|Igloo|Iglú|Iglu
+Jardinière|Planter|Jardinera|Blumenkasten
+Lanterne|Lantern|Farol|Laterne
+Lanterne citrouille|Pumpkin lantern|Farol de calabaza|Kürbislaterne
+Lanterne de papier|Paper lantern|Farol de papel|Papierlaterne
+Lanterne de pierre|Stone lantern|Farol de piedra|Steinlaterne
+Lanterne rouge|Red lantern|Farol rojo|Rote Laterne
+Lapin|Rabbit|Conejo|Hase
+Luge|Sledge|Trineo|Schlitten
+Mare aux canards|Duck pond|Charca de patos|Ententeich
+Mouton|Sheep|Oveja|Schaf
+Nichoir|Nesting box|Caja nido|Nistkasten
+Nid d’œufs|Nest of eggs|Nido con huevos|Eiernest
+Ombrelle|Parasol|Sombrilla|Sonnenschirmchen
+Ours polaire|Polar bear|Oso polar|Eisbär
+Ourson polaire|Polar cub|Osito polar|Eisbärjunges
+Panda|Panda|Panda|Panda
+Fraises|Strawberries|Fresas|Erdbeeren
+Noisettes|Hazelnuts|Avellanas|Haselnüsse
+Panier de pommes|Apple basket|Cesta de manzanas|Apfelkorb
+Pique-nique|Picnic|Pícnic|Picknick
+Papillon bleu|Blue butterfly|Mariposa azul|Blauer Schmetterling
+Papillons|Butterflies|Mariposas|Schmetterlinge
+Parasol|Beach umbrella|Parasol|Sonnenschirm
+Petit pont|Little bridge|Puentecito|Brücklein
+Petit pont rouge|Little red bridge|Puentecito rojo|Rote Brücke
+Petits sapins|Little firs|Abetos pequeños|Kleine Tannen
+Phoque|Seal|Foca|Robbe
+Pingouin|Penguin|Pingüino|Pinguin
+Renard|Fox|Zorro|Fuchs
+Renne|Reindeer|Reno|Rentier
+Rose blanche|White rose|Rosa blanca|Weiße Rose
+Ruche|Beehive|Colmena|Bienenstock
+Sapin décoré|Decorated tree|Árbol adornado|Geschmückte Tanne
+Service à thé|Tea set|Juego de té|Teeservice
+Tas de feuilles|Leaf pile|Montón de hojas|Laubhaufen
+Tonneau|Barrel|Barril|Fass
+Torii|Torii gate|Torii|Torii
+Tortue|Tortoise|Tortuga|Schildkröte
+Tournesols|Sunflowers|Girasoles|Sonnenblumen
+Tulipes|Tulips|Tulipanes|Tulpen
+# ---- ce que dit l'oisillon
+Il vole sans se presser. On le suit des yeux ?|It flies in no hurry. Shall we follow it with our eyes?|Vuela sin prisa. ¿La seguimos con la mirada?|Er flattert ganz gemächlich. Schauen wir ihm nach?
+Une petite maison ! J’ai un cousin qui cherche justement.|A little house! I have a cousin who is looking for one.|¡Una casita! Justo tengo un primo que busca una.|Ein Häuschen! Mein Cousin sucht gerade eins.
+J’adore le bruit de l’eau. Glou, glou.|I love the sound of water. Glug, glug.|Me encanta el ruido del agua. Glu, glu.|Ich liebe das Plätschern. Gluck, gluck.
+Un endroit pour ne rien faire. C’est très important.|A place for doing nothing. Very important.|Un sitio para no hacer nada. Es muy importante.|Ein Platz zum Nichtstun. Sehr wichtig.
+De l’ombre fraîche. On s’y pose quand tu veux.|Cool shade. We can settle there whenever you like.|Sombra fresca. Nos ponemos cuando quieras.|Kühler Schatten. Wir setzen uns, wann du magst.
+Elle a mis ses plus beaux points aujourd’hui.|She’s wearing her best spots today.|Hoy se ha puesto sus mejores lunares.|Heute trägt er seine schönsten Punkte.
+Une petite lumière, même quand c’est un peu sombre.|A little light, even when things are a bit dim.|Una lucecita, incluso cuando está un poco oscuro.|Ein kleines Licht, auch wenn es etwas dunkel ist.
+Ils cherchent le soleil. Ils prennent leur temps.|They look for the sun. They take their time.|Buscan el sol. Se toman su tiempo.|Sie suchen die Sonne. Sie lassen sich Zeit.
+Un arrosoir plein de fleurs. Il a changé de métier !|A watering can full of flowers. It changed jobs!|Una regadera llena de flores. ¡Ha cambiado de oficio!|Eine Gießkanne voller Blumen. Neuer Beruf!
+Elle avance doucement, et elle arrive toujours.|Slow and gentle, and always gets there.|Avanza despacio y siempre llega.|Sie geht langsam und kommt immer an.
+Un bain ! Pour moi ? Je suis tout ému.|A bath! For me? I’m quite touched.|¡Un baño! ¿Para mí? Qué emoción.|Ein Bad! Für mich? Ich bin ganz gerührt.
+Chut… je crois qu’un lutin habite dessous.|Shh… I think a gnome lives underneath.|Chis… creo que debajo vive un duende.|Psst… ich glaube, darunter wohnt ein Wichtel.
+On s’assoit un moment ? Rien ne presse.|Shall we sit for a while? No rush.|¿Nos sentamos un rato? No hay prisa.|Setzen wir uns kurz? Keine Eile.
+Des fraises ! J’en garde une pour toi.|Strawberries! I’ll save one for you.|¡Fresas! Te guardo una.|Erdbeeren! Eine hebe ich dir auf.
+Elle transporte des fleurs, pas des soucis.|It carries flowers, not worries.|Lleva flores, no preocupaciones.|Sie trägt Blumen, keine Sorgen.
+Ses oreilles bougent : il t’a entendu arriver.|Its ears are twitching: it heard you coming.|Mueve las orejas: te ha oído llegar.|Die Ohren zucken: Er hat dich kommen hören.
+Doux comme un nuage. J’ai envie d’y faire mon nid.|Soft as a cloud. I want to nest in it.|Suave como una nube. Me haría un nido ahí.|Weich wie eine Wolke. Da möchte ich nisten.
+Coin ! Ils se suivent pour ne perdre personne.|Quack! They follow each other so no one gets lost.|¡Cuac! Van en fila para no perder a nadie.|Quak! Sie laufen hintereinander, damit keiner fehlt.
+Devant, derrière… tout doucement.|Forwards, backwards… very gently.|Adelante, atrás… muy despacio.|Vor, zurück… ganz sacht.
+Des œufs ! Je vais veiller dessus.|Eggs! I’ll watch over them.|¡Huevos! Yo los cuido.|Eier! Ich passe auf.
+Toutes ces couleurs dans une seule boîte.|All those colours in one box.|Todos esos colores en una sola caja.|So viele Farben in einem Kasten.
+Elles se sont habillées pour la fête.|They dressed up for the party.|Se han vestido de fiesta.|Sie haben sich fein gemacht.
+Un goûter dehors. Quelle bonne idée.|A snack outside. What a good idea.|Una merienda fuera. Qué buena idea.|Ein Imbiss im Freien. Gute Idee.
+Toute une petite bande qui papillonne.|A whole little gang fluttering about.|Toda una pandilla revoloteando.|Eine ganze kleine Flatterbande.
+On peut traverser, ou juste regarder l’eau.|We can cross, or just watch the water.|Se puede cruzar, o solo mirar el agua.|Man kann rübergehen oder nur aufs Wasser schauen.
+Un miroir pour les nuages.|A mirror for the clouds.|Un espejo para las nubes.|Ein Spiegel für die Wolken.
+Un petit arbre plein de rose.|A little tree full of pink.|Un arbolito lleno de rosa.|Ein Bäumchen voller Rosa.
+Bzz. Ici, on travaille à son rythme.|Bzz. Here we work at our own pace.|Bzz. Aquí se trabaja al ritmo de cada uno.|Bss. Hier arbeitet jeder in seinem Tempo.
+Regarde comme il danse avec le vent.|Look how it dances with the wind.|Mira cómo baila con el viento.|Schau, wie er mit dem Wind tanzt.
+Elle visite les fleurs une par une.|She visits the flowers one by one.|Visita las flores una por una.|Sie besucht die Blumen eine nach der anderen.
+Il fait semblant de dormir. Je le vois bien.|Pretending to be asleep. I can tell.|Se hace el dormido. Lo veo perfectamente.|Er tut nur so, als ob er schläft. Ich seh’s.
+Il a caché des noisettes. Il ne sait plus où.|It hid some hazelnuts. It forgot where.|Escondió avellanas. Ya no sabe dónde.|Er hat Nüsse versteckt. Nur wo?
+Il a l’air très sage. Et très endormi.|Looks very wise. And very sleepy.|Parece muy sabio. Y muy dormido.|Sieht sehr weise aus. Und sehr müde.
+Qu’est-ce qu’il y a dedans ? Mystère.|What’s inside? A mystery.|¿Qué habrá dentro? Misterio.|Was ist wohl drin? Ein Rätsel.
+Elle sourit. Pas peur du tout.|It’s smiling. Not scary at all.|Sonríe. No da nada de miedo.|Sie lächelt. Gar nicht gruselig.
+Les réserves pour les jours tranquilles.|Supplies for quiet days.|Reservas para los días tranquilos.|Vorräte für ruhige Tage.
+Oh, la belle récolte !|Oh, what a harvest!|¡Oh, qué buena cosecha!|Oh, was für eine Ernte!
+Il a l’air gentil. Les oiseaux l’adorent.|Looks friendly. The birds love him.|Parece majo. Los pájaros lo adoran.|Er sieht nett aus. Die Vögel lieben ihn.
+Pour regarder les feuilles tomber.|For watching the leaves fall.|Para ver caer las hojas.|Zum Blätterfallen-Schauen.
+On saute dedans ? Juste une fois.|Shall we jump in? Just once.|¿Saltamos dentro? Solo una vez.|Reinspringen? Nur einmal.
+Jolis à regarder, pas à croquer.|Pretty to look at, not to eat.|Bonitas para mirar, no para comer.|Hübsch anzusehen, nicht zum Essen.
+Ça sent bon la compote.|Smells like apple sauce.|Huele a compota.|Riecht nach Apfelmus.
+Rondes, orange, parfaites.|Round, orange, perfect.|Redondas, naranjas, perfectas.|Rund, orange, perfekt.
+Il pique un peu, mais il est très tendre.|A bit prickly, but very sweet.|Pincha un poco, pero es muy tierno.|Er pikst etwas, ist aber ganz lieb.
+Elles partent en voyage.|They’re off on a trip.|Se van de viaje.|Sie gehen auf Reisen.
+Quel grand câlin ça ferait.|What a big hug that would be.|Qué abrazo tan grande sería.|Was für eine große Umarmung das wäre.
+Il apprend à marcher sur la neige.|Learning to walk on snow.|Está aprendiendo a andar sobre la nieve.|Er lernt, im Schnee zu laufen.
+Ses bois feraient un perchoir formidable.|Those antlers would make a great perch.|Sus cuernos serían un posadero estupendo.|Das Geweih wäre ein toller Sitzplatz.
+Il se repose. Il a bien raison.|Having a rest. Quite right.|Está descansando. Hace muy bien.|Er ruht sich aus. Recht hat er.
+Dehors c’est froid, dedans c’est doux.|Cold outside, cosy inside.|Fuera hace frío, dentro se está a gusto.|Draußen kalt, drinnen gemütlich.
+Souffle un peu, c’est chaud.|Blow on it, it’s hot.|Sopla un poco, está caliente.|Erst pusten, es ist heiß.
+Ils grandissent tout doucement.|They grow very slowly.|Crecen muy despacito.|Sie wachsen ganz langsam.
+Il brille comme un secret joyeux.|It shines like a happy secret.|Brilla como un secreto alegre.|Er leuchtet wie ein fröhliches Geheimnis.
+Bien au chaud pour l’hiver, merci.|Nice and warm for winter, thank you.|Calentito para el invierno, gracias.|Schön warm für den Winter, danke.
+Il a un nez délicieux. Je me retiens.|His nose looks delicious. I’m holding back.|Su nariz tiene una pinta deliciosa. Me contengo.|Seine Nase sieht lecker aus. Ich halte mich zurück.
+Une lumière chaude sur la neige.|A warm light on the snow.|Una luz cálida sobre la nieve.|Warmes Licht auf dem Schnee.
+Pas besoin de les ouvrir pour sourire.|No need to open them to smile.|No hace falta abrirlos para sonreír.|Man muss sie nicht öffnen, um zu lächeln.
+Il s’est mis sur son trente et un.|All dressed up.|Se ha puesto sus mejores galas.|Er hat sich schick gemacht.
+Zouuu… ou bien juste s’asseoir dessus.|Whee… or just sit on it.|¡Yuju!… o solo sentarse encima.|Huiii… oder einfach draufsitzen.
+Chaque flocon est différent. Comme toi.|Every snowflake is different. Like you.|Cada copo es distinto. Como tú.|Jede Flocke ist anders. Wie du.
+Il mâche son bambou sans se presser.|Munching bamboo, no hurry.|Mastica su bambú sin prisa.|Er kaut seinen Bambus ganz in Ruhe.
+Croâ. Je crois que ça veut dire bonjour.|Ribbit. I think that means hello.|Croac. Creo que significa hola.|Quak. Ich glaube, das heißt Hallo.
+Elle tient sur une patte. Moi, je tombe.|Stands on one leg. I fall over.|Se sostiene en una pata. Yo me caigo.|Er steht auf einem Bein. Ich falle um.
+Ding… le vent fait de la musique.|Ding… the wind is making music.|Tilín… el viento hace música.|Kling… der Wind macht Musik.
+Légère comme une pensée calme.|Light as a calm thought.|Ligero como un pensamiento tranquilo.|Leicht wie ein ruhiger Gedanke.
+Un thé ? Je t’en verse une goutte.|Tea? I’ll pour you a drop.|¿Un té? Te sirvo una gotita.|Tee? Ich gieß dir ein Schlückchen ein.
+Il te fait coucou pour la chance.|Waving to bring you luck.|Te saluda para darte suerte.|Sie winkt dir Glück zu.
+Les pétales tombent sans faire de bruit.|Petals fall without a sound.|Los pétalos caen sin hacer ruido.|Blütenblätter fallen ganz leise.
+Ils plient avec le vent, sans casser.|They bend with the wind without breaking.|Se doblan con el viento sin romperse.|Er biegt sich im Wind, ohne zu brechen.
+Une porte vers un endroit paisible.|A gate to a peaceful place.|Una puerta a un lugar en paz.|Ein Tor zu einem friedlichen Ort.
+Elle veille depuis très longtemps.|It has been keeping watch for a very long time.|Vela desde hace muchísimo tiempo.|Sie wacht schon sehr lange.
+Un petit coin d’ombre élégant.|An elegant little patch of shade.|Un elegante rinconcito de sombra.|Ein elegantes Fleckchen Schatten.
+Un grand arbre en tout petit.|A big tree, very small.|Un árbol grande en pequeñito.|Ein großer Baum in ganz klein.
+On passe de l’autre côté, quand tu veux.|We’ll cross over whenever you like.|Pasamos al otro lado cuando quieras.|Wir gehen rüber, wann du magst.
+Les carpes tournent en rond, bien tranquilles.|The koi swim in circles, very calm.|Las carpas nadan en círculos, muy tranquilas.|Die Kois ziehen ruhig ihre Kreise.
+La rose blanche… le jardin est complet. Regarde ce que tu as fait.|The white rose… the garden is complete. Look what you made.|La rosa blanca… el jardín está completo. Mira lo que has hecho.|Die weiße Rose… der Garten ist fertig. Schau, was du geschaffen hast.

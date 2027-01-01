@@ -1,3 +1,4 @@
+import { tr } from "../lang";
 import { useEffect, useRef, useState } from "react";
 import { decorLabel, freeSlot, GardenObject, priceOf, ROSE, roseReady, spotOf } from "../garden/catalog";
 import { openGardenFolder } from "../garden/images";
@@ -6,7 +7,7 @@ import { useGardenImage } from "../garden/Sprite";
 import { Garden } from "../garden/useGarden";
 import { inTauri } from "../db";
 
-const seedCount = (n: number) => `${n} graine${n > 1 ? "s" : ""}`;
+const seedCount = (n: number) => tr(n > 1 ? "{n} graines" : "{n} graine", { n });
 
 type Item = GardenObject & { file: string | null };
 
@@ -22,7 +23,7 @@ function Card(props: { object: Item; placed: boolean; seen: boolean; affordable:
     >
       <span className="thumb">{url ? <img src={url} alt="" /> : "🌱"}</span>
       <strong>{props.object.label}</strong>
-      <small>{props.placed ? "dans ton jardin" : `🌱 ${priceOf(props.object)}`}</small>
+      <small>{props.placed ? tr("dans ton jardin") : `🌱 ${priceOf(props.object)}`}</small>
     </button>
   );
 }
@@ -38,15 +39,15 @@ function Preview(props: { object: Item; seeds: number; locked: boolean; left: bo
       <h2>{props.object.label}</h2>
       <p>
         {props.locked
-          ? "La rose blanche se plante tout à la fin, quand le reste du décor est là."
+          ? tr("La rose blanche se plante tout à la fin, quand le reste du décor est là.")
           : missing > 0
-            ? `Il te manque ${seedCount(missing)}. Rien ne presse.`
-            : `Il coûte ${seedCount(price)}, tu en as ${props.seeds}.`}
+            ? tr("Il te manque {x}. Rien ne presse.", { x: seedCount(missing) })
+            : tr("Il coûte {x}, tu en as {n}.", { x: seedCount(price), n: props.seeds })}
       </p>
       <button className="primary" disabled={props.locked || missing > 0} onClick={props.onBuy}>
-        Acheter · 🌱 {price}
+        {tr("Acheter · 🌱 {n}", { n: price })}
       </button>
-      <button className="quiet" onClick={props.onClose}>Pas maintenant</button>
+      <button className="quiet" onClick={props.onClose}>{tr("Pas maintenant")}</button>
     </aside>
   );
 }
@@ -78,24 +79,24 @@ export default function GardenPage({ garden }: { garden: Garden }) {
   const worm = !roseWaiting || seen
     ? null
     : roseOpen
-      ? "Psst… il ne manque plus que la rose blanche."
+      ? tr("Psst… il ne manque plus que la rose blanche.")
       : dreaming
-        ? "Un jour, quand tout sera là, on plantera une rose blanche, toi et moi."
+        ? tr("Un jour, quand tout sera là, on plantera une rose blanche, toi et moi.")
         : null;
 
   const message = empty
-    ? "Ce décor attend ses objets : dépose des images dans son dossier « objets »."
+    ? tr("Ce décor attend ses objets : dépose des images dans son dossier « objets ».")
     : full
     ? decors.length > 1
-      ? "Ce décor est complet. Garde-le comme ça, ou passe à un autre."
-      : "Ce décor est complet. Il reste comme tu l’as fait."
-    : `🌱 Tu as ${seedCount(seeds)}. Chaque tâche faite en donne une. Touche un objet pour le voir.`;
+      ? tr("Ce décor est complet. Garde-le comme ça, ou passe à un autre.")
+      : tr("Ce décor est complet. Il reste comme tu l’as fait.")
+    : tr("🌱 Tu as {x}. Chaque tâche faite en donne une. Touche un objet pour le voir.", { x: seedCount(seeds) });
 
   return (
     <div className="garden-page">
       <header>
-        <h1>Ton jardin</h1>
-        <p>Il pousse avec toi, et il ne recule jamais.</p>
+        <h1>{tr("Ton jardin")}</h1>
+        <p>{tr("Il pousse avec toi, et il ne recule jamais.")}</p>
       </header>
       {worm && <p className="worm glass">{worm}</p>}
       {seen && (
@@ -110,11 +111,11 @@ export default function GardenPage({ garden }: { garden: Garden }) {
           onClose={() => look(null)}
         />
       )}
-      <section className="catalogue glass" aria-label="Catalogue">
+      <section className="catalogue glass" aria-label={tr("Catalogue")}>
         <div className="row between">
           <p aria-live="polite">{message}</p>
           {decors.length > 1 && (
-            <div className="row decors" role="group" aria-label="Décors">
+            <div className="row decors" role="group" aria-label={tr("Décors")}>
               {decors.map((d) => (
                 <button
                   key={d.id}
@@ -129,12 +130,12 @@ export default function GardenPage({ garden }: { garden: Garden }) {
           )}
           {inTauri && (
             <button className="quiet" onClick={() => openGardenFolder()}>
-              Mon dossier d’images
+              {tr("Mon dossier d’images")}
             </button>
           )}
         </div>
         <div className="shelf">
-          <button className="soft arrow" aria-label="Objets précédents" onClick={() => slide(-1)}>‹</button>
+          <button className="soft arrow" aria-label={tr("Objets précédents")} onClick={() => slide(-1)}>‹</button>
           <div className="objects" ref={list} onWheel={(e) => list.current?.scrollBy({ left: e.deltaY })}>
             {decor.objects.map((o) => (
               <Card
@@ -147,7 +148,7 @@ export default function GardenPage({ garden }: { garden: Garden }) {
               />
             ))}
           </div>
-          <button className="soft arrow" aria-label="Objets suivants" onClick={() => slide(1)}>›</button>
+          <button className="soft arrow" aria-label={tr("Objets suivants")} onClick={() => slide(1)}>›</button>
         </div>
       </section>
     </div>

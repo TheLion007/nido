@@ -1,3 +1,4 @@
+import { tr } from "../lang";
 import { Placed } from "../db/repo";
 import { LAYOUT } from "./layout";
 
@@ -75,11 +76,11 @@ const ORDER = ["ete", "printemps", "automne", "hiver", "japonais"];
 const rank = (id: string) => (ORDER.indexOf(id) + 1 || ORDER.length + 1);
 
 const DECOR_LABELS: Record<string, string> = {
-  ete: "Été",
-  automne: "Automne",
-  hiver: "Hiver",
-  printemps: "Printemps",
-  japonais: "Japonais",
+  ete: tr("Été"),
+  automne: tr("Automne"),
+  hiver: tr("Hiver"),
+  printemps: tr("Printemps"),
+  japonais: tr("Japonais"),
 };
 
 const pretty = (name: string) => {

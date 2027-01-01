@@ -1,3 +1,4 @@
+import { tr } from "../lang";
 import { useEffect, useState } from "react";
 
 const IN_MS = 4000;
@@ -14,7 +15,7 @@ export function BreathBubble() {
   return (
     <>
       <div className={inhale ? "bubble in" : "bubble out"} />
-      <p aria-live="polite">{inhale ? "Inspire doucement…" : "Expire tranquillement…"}</p>
+      <p aria-live="polite">{inhale ? tr("Inspire doucement…") : tr("Expire tranquillement…")}</p>
     </>
   );
 }
@@ -27,10 +28,10 @@ export default function Breathing({ onClose }: { onClose: () => void }) {
   }, [onClose]);
 
   return (
-    <div className="overlay" role="dialog" aria-modal="true" aria-label="Respiration">
+    <div className="overlay" role="dialog" aria-modal="true" aria-label={tr("Respiration")}>
       <BreathBubble />
       <button className="soft" onClick={onClose} autoFocus>
-        Revenir au jardin
+        {tr("Revenir au jardin")}
       </button>
     </div>
   );

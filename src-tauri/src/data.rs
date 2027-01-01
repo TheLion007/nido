@@ -74,8 +74,8 @@ pub fn data_url(home: tauri::State<Home>) -> Result<String, String> {
 }
 
 #[tauri::command]
-pub async fn data_pick(app: AppHandle, home: tauri::State<'_, Home>) -> Result<Option<Folder>, String> {
-    let Some(picked) = app.dialog().file().set_title("Où ranger les données de Nido ?").blocking_pick_folder() else {
+pub async fn data_pick(app: AppHandle, title: String, home: tauri::State<'_, Home>) -> Result<Option<Folder>, String> {
+    let Some(picked) = app.dialog().file().set_title(title).blocking_pick_folder() else {
         return Ok(None);
     };
     let dir = picked.into_path().map_err(|e| e.to_string())?;
@@ -119,13 +119,13 @@ pub fn data_use(app: AppHandle, folder: String, home: tauri::State<Home>) -> Res
 }
 
 #[tauri::command]
-pub async fn export_save(app: AppHandle, name: String, contents: String) -> Result<Option<String>, String> {
+pub async fn export_save(app: AppHandle, name: String, contents: String, title: String, filter: String) -> Result<Option<String>, String> {
     let Some(picked) = app
         .dialog()
         .file()
-        .set_title("Enregistrer tes données")
+        .set_title(title)
         .set_file_name(name)
-        .add_filter("Données Nido", &["json"])
+        .add_filter(filter, &["json"])
         .blocking_save_file()
     else {
         return Ok(None);
@@ -136,8 +136,8 @@ pub async fn export_save(app: AppHandle, name: String, contents: String) -> Resu
 }
 
 #[tauri::command]
-pub async fn import_open(app: AppHandle) -> Result<Option<String>, String> {
-    let Some(picked) = app.dialog().file().set_title("Reprendre des données").add_filter("Données Nido", &["json"]).blocking_pick_file()
+pub async fn import_open(app: AppHandle, title: String, filter: String) -> Result<Option<String>, String> {
+    let Some(picked) = app.dialog().file().set_title(title).add_filter(filter, &["json"]).blocking_pick_file()
     else {
         return Ok(None);
     };

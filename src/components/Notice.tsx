@@ -1,3 +1,4 @@
+import { tr } from "../lang";
 import { useEffect, useState } from "react";
 import { Trusted, trustedPerson } from "../db/repo";
 
@@ -11,12 +12,11 @@ export default function Notice({ person }: { person?: Trusted | null }) {
 
   return (
     <p className="care glass">
-      Nido ne remplace pas une aide. N’hésite pas à contacter une personne de confiance.
+      {tr("Nido ne remplace pas une aide. N’hésite pas à contacter une personne de confiance.")}
       {shown?.name && (
         <strong>
           {" "}
-          Pour toi : {shown.name}
-          {shown.contact && `, ${shown.contact}`}.
+          {tr("Pour toi : {x}.", { x: shown.contact ? `${shown.name}, ${shown.contact}` : shown.name })}
         </strong>
       )}
     </p>

@@ -1,3 +1,4 @@
+import { tr } from "../lang";
 import { FormEvent, PointerEvent, useEffect, useState } from "react";
 import { addDays, propose, weekday } from "../days";
 import { addTask, Bucket, listTasks, moveTask, removeTask, setTaskDone, Task } from "../db/repo";
@@ -8,17 +9,17 @@ import { boardDefaults } from "../prefs";
 import { useLayout } from "../useLayout";
 
 const COLUMNS: { id: Bucket; label: string }[] = [
-  { id: "today", label: "Aujourd’hui" },
-  { id: "week", label: "Cette semaine" },
-  { id: "anytime", label: "Quand tu veux" },
+  { id: "today", label: tr("Aujourd’hui") },
+  { id: "week", label: tr("Cette semaine") },
+  { id: "anytime", label: tr("Quand tu veux") },
 ];
 
 function when(t: Task): string {
-  if (t.done_at) return "c’est fait, bravo";
-  if (t.bucket === "today") return "aujourd’hui";
-  if (t.bucket === "anytime") return "quand tu veux";
+  if (t.done_at) return tr("c’est fait, bravo");
+  if (t.bucket === "today") return tr("aujourd’hui");
+  if (t.bucket === "anytime") return tr("quand tu veux");
   const soon = t.planned_day && t.planned_day > addDays(0) && t.planned_day <= addDays(6);
-  return soon ? weekday(t.planned_day!) : "cette semaine";
+  return soon ? weekday(t.planned_day!) : tr("cette semaine");
 }
 
 export default function TasksPage() {
@@ -37,7 +38,7 @@ export default function TasksPage() {
   const { layout, change, reset } = useLayout("tasks_widgets", boardDefaults);
   const proposal = propose(tasks);
   const proposalText =
-    proposal.bucket === "today" ? "aujourd’hui" : proposal.day ? weekday(proposal.day) : "quand tu veux";
+    proposal.bucket === "today" ? tr("aujourd’hui") : proposal.day ? weekday(proposal.day) : tr("quand tu veux");
 
   function ask(e: FormEvent) {
     e.preventDefault();
@@ -104,22 +105,20 @@ export default function TasksPage() {
   return (
     <div className="board">
       <header>
-        <h1>Tes tâches</h1>
-        <p>Place-les où tu veux, quand tu veux.</p>
+        <h1>{tr("Tes tâches")}</h1>
+        <p>{tr("Place-les où tu veux, quand tu veux.")}</p>
         <button className="soft" onClick={reset}>
-          Remettre à leur place
+          {tr("Remettre à leur place")}
         </button>
       </header>
-      <Movable {...movable("note", "La proposition")}>
+      <Movable {...movable("note", tr("La proposition"))}>
       <div className="speech glass" aria-live="polite">
         {pending ? (
           <>
-            <p>
-              Je te propose <strong>{proposalText}</strong> pour « {pending} ». Ça te va ?
-            </p>
+            <p>{tr("Je te propose {moment} pour « {x} ». Ça te va ?", { moment: proposalText, x: pending })}</p>
             <div className="choices">
               <button className="primary" onClick={() => place(proposal.bucket, proposal.day)}>
-                Oui, {proposalText}
+                {tr("Oui, {x}", { x: proposalText })}
               </button>
               {COLUMNS.filter((c) => c.id !== proposal.bucket).map((c) => (
                 <button key={c.id} className="soft" onClick={() => place(c.id)}>
@@ -127,25 +126,25 @@ export default function TasksPage() {
                 </button>
               ))}
               <button className="quiet" onClick={() => setPending(null)}>
-                Finalement non
+                {tr("Finalement non")}
               </button>
             </div>
           </>
         ) : (
-          <p>Écris une petite chose, je te propose un moment.</p>
+          <p>{tr("Écris une petite chose, je te propose un moment.")}</p>
         )}
       </div>
       </Movable>
-      <Movable {...movable("add", "Ajouter une tâche")} corner={{ up: true }}>
+      <Movable {...movable("add", tr("Ajouter une tâche"))} corner={{ up: true }}>
       <form className="add glass" onSubmit={ask}>
         <input
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          placeholder="Une petite chose à faire…"
-          aria-label="Nouvelle tâche"
+          placeholder={tr("Une petite chose à faire…")}
+          aria-label={tr("Nouvelle tâche")}
           maxLength={80}
         />
-        <button className="soft">+ Ajouter une tâche</button>
+        <button className="soft">{tr("+ Ajouter une tâche")}</button>
       </form>
       </Movable>
       {COLUMNS.map((column) => (
@@ -160,7 +159,7 @@ export default function TasksPage() {
             <button
               className="plus"
               aria-expanded={adding === column.id}
-              aria-label={`Ajouter une tâche : ${column.label}`}
+              aria-label={tr("Ajouter une tâche : {x}", { x: column.label })}
               onClick={() => {
                 setQuick("");
                 setAdding(adding === column.id ? null : column.id);
@@ -175,8 +174,8 @@ export default function TasksPage() {
                 value={quick}
                 onChange={(e) => setQuick(e.target.value)}
                 onKeyDown={(e) => e.key === "Escape" && setAdding(null)}
-                placeholder="Écris, puis Entrée"
-                aria-label={`Nouvelle tâche : ${column.label}`}
+                placeholder={tr("Écris, puis Entrée")}
+                aria-label={tr("Nouvelle tâche : {x}", { x: column.label })}
                 maxLength={80}
                 autoFocus
               />
@@ -201,7 +200,7 @@ export default function TasksPage() {
                   <button
                     className="dots"
                     aria-expanded={open === t.id}
-                    aria-label={`Déplacer ou retirer ${t.title}`}
+                    aria-label={tr("Déplacer ou retirer {x}", { x: t.title })}
                     onClick={() => setOpen(open === t.id ? null : t.id)}
                   >
                     ⋯
@@ -215,7 +214,7 @@ export default function TasksPage() {
                       </button>
                     ))}
                     <button className="quiet" onClick={() => act(removeTask(t.id))}>
-                      Retirer
+                      {tr("Retirer")}
                     </button>
                   </div>
                 )}

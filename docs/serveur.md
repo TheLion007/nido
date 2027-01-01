@@ -1,5 +1,7 @@
 # Nido et un serveur, pour la future version mobile
 
+[English version](server.md)
+
 **Aujourd'hui, Nido ne se connecte à aucun serveur.** Tout est dans un fichier `nido.db` sur ton PC.
 Installer un serveur ne suffit donc pas : il faudra aussi ajouter la synchronisation dans l'appli Windows
 et dans l'appli mobile. Ce guide dit ce qui est déjà prêt, ce que tu peux installer, et ce qui restera à écrire.

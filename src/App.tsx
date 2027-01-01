@@ -1,3 +1,4 @@
+import { tr } from "./lang";
 import { invoke } from "@tauri-apps/api/core";
 import { useCallback, useEffect, useState } from "react";
 import Breathing from "./components/Breathing";
@@ -71,20 +72,20 @@ export default function App() {
       {failed &&
         (failed.includes("dossier introuvable") ? (
           <div className="notice glass">
-            <p>Je ne trouve plus le dossier de tes données. Une clé ou un disque débranché ?</p>
+            <p>{tr("Je ne trouve plus le dossier de tes données. Une clé ou un disque débranché ?")}</p>
             <p className="path">{failed.replace(/^.*?introuvable : /, "")}</p>
             <div className="row">
-              <button className="primary" onClick={() => window.location.reload()}>Réessayer</button>
+              <button className="primary" onClick={() => window.location.reload()}>{tr("Réessayer")}</button>
               <button
                 className="soft"
                 onClick={async () => invoke("data_use", { folder: (await invoke<{ path: string }>("data_usual")).path })}
               >
-                Revenir au dossier habituel
+                {tr("Revenir au dossier habituel")}
               </button>
             </div>
           </div>
         ) : (
-          <p className="notice glass">Nido n’arrive pas à ouvrir ses données. Ferme puis relance l’appli.</p>
+          <p className="notice glass">{tr("Nido n’arrive pas à ouvrir ses données. Ferme puis relance l’appli.")}</p>
         ))}
       {ready && (
         <div className={zen ? "layout away" : "layout"}>

@@ -1,11 +1,12 @@
+import { tr } from "../lang";
 import { Mood, setMood } from "../db/repo";
 
 const FACES: { id: Mood; face: string; label: string }[] = [
-  { id: "angoisse", face: "😟", label: "angoissé" },
-  { id: "pasbien", face: "😔", label: "pas bien" },
-  { id: "moyen", face: "😐", label: "moyen" },
-  { id: "bien", face: "🙂", label: "bien" },
-  { id: "tresbien", face: "😊", label: "très bien" },
+  { id: "angoisse", face: "😟", label: tr("angoissé") },
+  { id: "pasbien", face: "😔", label: tr("pas bien") },
+  { id: "moyen", face: "😐", label: tr("moyen") },
+  { id: "bien", face: "🙂", label: tr("bien") },
+  { id: "tresbien", face: "😊", label: tr("très bien") },
 ];
 
 export const isLow = (mood: Mood | null) => mood === "angoisse" || mood === "pasbien";
@@ -26,8 +27,8 @@ export default function MoodCard(props: {
 
   return (
     <section className="mood glass">
-      <h3>Comment tu te sens ?</h3>
-      <p>Seulement si tu en as envie.</p>
+      <h3>{tr("Comment tu te sens ?")}</h3>
+      <p>{tr("Seulement si tu en as envie.")}</p>
       <div className="faces">
         {FACES.map((f) => (
           <button
@@ -42,13 +43,13 @@ export default function MoodCard(props: {
         ))}
       </div>
       <button className="soft wide" onClick={onBreathe}>
-        Respirer un moment
+        {tr("Respirer un moment")}
       </button>
       {isLow(mood) && (
         <p className="offer">
-          C’est d’accord de ne pas aller bien. Un coin plus doux t’attend, si tu veux.{" "}
+          {tr("C’est d’accord de ne pas aller bien. Un coin plus doux t’attend, si tu veux.")}{" "}
           <button className="quiet" onClick={props.onHelp}>
-            Voir l’Aide
+            {tr("Voir l’Aide")}
           </button>
         </p>
       )}

@@ -1,3 +1,4 @@
+import { tr } from "../lang";
 import { useEffect, useRef, useState } from "react";
 import { createChime } from "./chime";
 
@@ -63,7 +64,7 @@ export default function Bubbles() {
               <button
                 key={b.id}
                 className="pop-bubble"
-                aria-label="Éclater une bulle"
+                aria-label={tr("Éclater une bulle")}
                 style={{ left: `${b.x}%`, top: `${b.y}%`, width: b.size, height: b.size, animationDelay: `${b.delay}s` }}
                 onClick={() => pop(b)}
               />
@@ -86,7 +87,7 @@ export default function Bubbles() {
         ))}
       </div>
       <button className="quiet" aria-pressed={sound} onClick={() => setSound((on) => !on)}>
-        {sound ? "Couper le son" : "Remettre le son"}
+        {sound ? tr("Couper le son") : tr("Remettre le son")}
       </button>
     </>
   );

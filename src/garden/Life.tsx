@@ -1,3 +1,4 @@
+import { tr } from "../lang";
 import { CSSProperties, useEffect, useRef, useState } from "react";
 import { createChime } from "../components/chime";
 import { purr } from "../components/purr";
@@ -59,7 +60,7 @@ export default function Life({ preview, anchor }: { preview: string | null; anch
       const id = (e as CustomEvent<string>).detail;
       const at = where.current(id);
       if (at) setParty({ id, at });
-      setWords(`C’est planté ! ${COMMENTS[id] ?? ""}`);
+      setWords(tr("C’est planté ! {x}", { x: COMMENTS[id] ?? "" }));
       const chime = createChime();
       [0, 180, 360].forEach((delay) => setTimeout(chime.play, delay));
       setTimeout(chime.close, 3500);
@@ -69,7 +70,7 @@ export default function Life({ preview, anchor }: { preview: string | null; anch
   }, []);
 
   useEffect(() => {
-    if (preview) setWords(COMMENTS[preview] ?? "Oh, du nouveau pour le jardin !");
+    if (preview) setWords(COMMENTS[preview] ?? tr("Oh, du nouveau pour le jardin !"));
   }, [preview]);
 
   useEffect(() => {
@@ -90,7 +91,7 @@ export default function Life({ preview, anchor }: { preview: string | null; anch
       {words && <p className="bird-words glass" role="status">{words}</p>}
       {sleepy > 0 && cats && (
         <p key={sleepy} className="cat-words glass" style={{ left: `${cats.x}%`, bottom: `${100 - cats.y}%` }}>
-          Rrrr… rrrr… <span>z</span><span>z</span><span>Z</span>
+          {tr("Rrrr… rrrr…")}{" "}<span>z</span><span>z</span><span>Z</span>
         </p>
       )}
       {party && (

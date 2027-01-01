@@ -1,3 +1,4 @@
+import { tr } from "../lang";
 import { FormEvent, useEffect, useState } from "react";
 import { getSetting, setSetting } from "../db/repo";
 
@@ -42,35 +43,35 @@ export default function YouTube({ open, onClose }: { open: boolean; onClose: () 
   }
 
   return (
-    <aside className={open ? "youtube glass" : "youtube glass hidden"} aria-label="Musique YouTube">
+    <aside className={open ? "youtube glass" : "youtube glass hidden"} aria-label={tr("Musique YouTube")}>
       <div className="row between">
-        <h3>Ta musique</h3>
+        <h3>{tr("Ta musique")}</h3>
         <button className="quiet" onClick={onClose}>
-          Réduire
+          {tr("Réduire")}
         </button>
       </div>
       <form className="row" onSubmit={play}>
         <input
           value={link}
           onChange={(e) => setLink(e.target.value)}
-          placeholder="Colle un lien YouTube"
-          aria-label="Lien d’une vidéo ou d’une playlist YouTube"
+          placeholder={tr("Colle un lien YouTube")}
+          aria-label={tr("Lien d’une vidéo ou d’une playlist YouTube")}
         />
-        <button className="soft">Écouter</button>
+        <button className="soft">{tr("Écouter")}</button>
       </form>
-      {unknown && <p>Je ne reconnais pas ce lien. Essaie avec l’adresse d’une vidéo ou d’une playlist.</p>}
-      {!navigator.onLine && <p>YouTube a besoin d’internet. Le reste de Nido marche sans.</p>}
+      {unknown && <p>{tr("Je ne reconnais pas ce lien. Essaie avec l’adresse d’une vidéo ou d’une playlist.")}</p>}
+      {!navigator.onLine && <p>{tr("YouTube a besoin d’internet. Le reste de Nido marche sans.")}</p>}
       {src && (
         <>
           <iframe
             src={src}
-            title="Lecteur YouTube"
+            title={tr("Lecteur YouTube")}
             referrerPolicy="strict-origin-when-cross-origin"
             allow="autoplay; encrypted-media; picture-in-picture"
             allowFullScreen
           />
           <button className="quiet" onClick={() => setSrc(null)}>
-            Arrêter la musique
+            {tr("Arrêter la musique")}
           </button>
         </>
       )}

@@ -1,3 +1,4 @@
+import { tr } from "../lang";
 import { useEffect, useState } from "react";
 
 /** Une petite graine s'envole quand une tâche t'en donne une. */
@@ -18,7 +19,7 @@ export default function SeedToast() {
   }, []);
   return shown ? (
     <p key={shown} className="seed-toast glass" role="status">
-      <span aria-hidden="true">🌱</span> Une graine pour ton jardin
+      <span aria-hidden="true">🌱</span>{" "}{tr("Une graine pour ton jardin")}
     </p>
   ) : null;
 }

@@ -1,3 +1,4 @@
+import { tr } from "../lang";
 import { KeyboardEvent, PointerEvent, ReactNode, useRef } from "react";
 import { Place, Size } from "../prefs";
 
@@ -173,12 +174,12 @@ export default function Movable(props: {
       >
         {props.children}
       </div>
-      <div className={`resize side ${across}`} title="Tire pour élargir" onPointerDown={stretch(true, false)} />
-      <div className={`resize end ${along}`} title="Tire pour allonger" onPointerDown={stretch(false, true)} />
+      <div className={`resize side ${across}`} title={tr("Tire pour élargir")} onPointerDown={stretch(true, false)} />
+      <div className={`resize end ${along}`} title={tr("Tire pour allonger")} onPointerDown={stretch(false, true)} />
       <button
         className={`resize corner ${along} ${across}`}
-        aria-label={`${props.label} : flèches pour déplacer, Maj et flèches pour la taille`}
-        title="Tire pour changer la taille"
+        aria-label={tr("{x} : flèches pour déplacer, Maj et flèches pour la taille", { x: props.label })}
+        title={tr("Tire pour changer la taille")}
         onPointerDown={stretch(true, true)}
         onKeyDown={keys}
       />

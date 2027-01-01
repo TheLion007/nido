@@ -1,3 +1,4 @@
+import { lang, locale, tr } from "./lang";
 import { Task, today } from "./db/repo";
 
 export function addDays(n: number, from = new Date()): string {
@@ -10,13 +11,13 @@ function parse(day: string): Date {
   return new Date(y, m - 1, d);
 }
 
-export const weekday = (day: string) => parse(day).toLocaleDateString("fr-FR", { weekday: "long" });
+export const weekday = (day: string) => parse(day).toLocaleDateString(locale, { weekday: "long" });
 
 export function longDay(day: string): string {
-  if (day === today()) return "aujourd’hui";
-  if (day === addDays(1)) return "demain";
-  const text = parse(day).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
-  return text.replace(/ 1 /, " 1er ");
+  if (day === today()) return tr("aujourd’hui");
+  if (day === addDays(1)) return tr("demain");
+  const text = parse(day).toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long" });
+  return lang === "fr" ? text.replace(/ 1 /, " 1er ") : text;
 }
 
 export interface Proposal {

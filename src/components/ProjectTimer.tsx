@@ -1,3 +1,4 @@
+import { tr } from "../lang";
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import {
   getSetting,
@@ -75,13 +76,13 @@ export default function ProjectTimer({ onYouTube }: { onYouTube: () => void }) {
     if (name.trim()) use(name.trim(), category);
   }
 
-  const kind = (c: Project["category"]) => (c === "work" ? "💼 Travail" : "🎮 Jeu");
+  const kind = (c: Project["category"]) => (c === "work" ? tr("💼 Travail") : tr("🎮 Jeu"));
 
   return (
     <section className="timer glass">
-      <h3>Ton temps de projet</h3>
+      <h3>{tr("Ton temps de projet")}</h3>
       <button className="chip" onClick={() => setEditing(!editing)} aria-expanded={editing}>
-        {current ? `${current.name} · ${current.category === "work" ? "travail" : "jeu"}` : "+ Choisir un projet"}
+        {current ? `${current.name} · ${current.category === "work" ? tr("travail") : tr("jeu")}` : tr("+ Choisir un projet")}
       </button>
       {editing && (
         <form onSubmit={create}>
@@ -103,28 +104,28 @@ export default function ProjectTimer({ onYouTube }: { onYouTube: () => void }) {
             value={name}
             onChange={(e) => setName(e.target.value)}
             onKeyDown={(e) => e.key === "Escape" && setEditing(false)}
-            placeholder="Nouveau projet ? Son nom"
-            aria-label="Nom du nouveau projet"
+            placeholder={tr("Nouveau projet ? Son nom")}
+            aria-label={tr("Nom du nouveau projet")}
             maxLength={40}
             autoFocus
           />
-          <div className="row" role="group" aria-label="C’est plutôt">
+          <div className="row" role="group" aria-label={tr("C’est plutôt")}>
             {(["work", "play"] as const).map((c) => (
               <button type="button" key={c} className={category === c ? "primary" : "soft"} aria-pressed={category === c} onClick={() => setCategory(c)}>
                 {kind(c)}
               </button>
             ))}
           </div>
-          <button className="soft wide">C’est parti</button>
+          <button className="soft wide">{tr("C’est parti")}</button>
         </form>
       )}
       <div className="clock">{clock(total)}</div>
       <div className="row">
         <button className="soft" onClick={toggle}>
-          {running ? "❚❚ Pause" : "▶ Commencer"}
+          {running ? tr("❚❚ Pause") : tr("▶ Commencer")}
         </button>
         <button className="soft" onClick={onYouTube}>
-          Connecter YouTube
+          {tr("Connecter YouTube")}
         </button>
       </div>
     </section>
