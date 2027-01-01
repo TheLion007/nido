@@ -14,6 +14,7 @@ import Help from "./pages/Help";
 import Report from "./pages/Report";
 import TasksPage from "./pages/TasksPage";
 import Today from "./pages/Today";
+import { loadStyle } from "./prefs";
 
 export default function App() {
   const [ready, setReady] = useState(false);
@@ -54,6 +55,9 @@ export default function App() {
     return () => window.removeEventListener("beforeunload", onLeave);
   }, []);
 
+  useEffect(() => {
+    if (ready) loadStyle();
+  }, [ready]);
   useEffect(() => {
     document.documentElement.classList.toggle("still", !motion);
   }, [motion]);

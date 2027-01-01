@@ -1,4 +1,8 @@
-import { useEffect, useState } from "react";
+import { ReactNode, useEffect, useState } from "react";
+import Movable from "../components/Movable";
+import WidgetPanel from "../components/WidgetPanel";
+import { homeDefaults, WidgetId, WIDGETS } from "../prefs";
+import { useLayout } from "../useLayout";
 import { appointments, Mood, reminders, today } from "../db/repo";
 import MoodCard from "../components/Mood";
 import ProjectTimer from "../components/ProjectTimer";
@@ -22,23 +26,57 @@ export default function Today(props: {
     })();
   }, []);
 
+  const { layout: home, update, change, reset } = useLayout("home_widgets", homeDefaults);
+  const [panel, setPanel] = useState(false);
+  if (!home) return null;
+
+  const toggle = (id: WidgetId) =>
+    update((old) => ({
+      ...old,
+      hidden: old.hidden.includes(id) ? old.hidden.filter((h) => h !== id) : [...old.hidden, id],
+    }));
+
+  const widgets: Record<WidgetId, ReactNode> = {
+    speech: (
+      <p className="speech glass">
+        {notes.length ? `Pour aujourd’hui, tu avais noté : ${notes.join(", ")}.` : "Tu commences par quoi ?"}
+      </p>
+    ),
+    tasks: <Tasks />,
+    timer: <ProjectTimer onYouTube={props.onYouTube} />,
+    water: <Water />,
+    mood: <MoodCard mood={props.mood} onMood={props.onMood} onBreathe={props.onBreathe} onHelp={props.onHelp} />,
+  };
+
   return (
     <div className="today">
       <header>
         <h1>Aujourd’hui</h1>
         <p>Voici ce que tu as choisi pour aujourd’hui.</p>
+        <button className="soft" aria-expanded={panel} onClick={() => setPanel(!panel)}>
+          Mes widgets
+        </button>
       </header>
-      <p className="speech glass">
-        {notes.length ? `Pour aujourd’hui, tu avais noté : ${notes.join(", ")}.` : "Tu commences par quoi ?"}
-      </p>
-      <div className="column">
-        <Tasks />
-        <ProjectTimer onYouTube={props.onYouTube} />
-      </div>
-      <div className="bottom">
-        <Water />
-        <MoodCard mood={props.mood} onMood={props.onMood} onBreathe={props.onBreathe} onHelp={props.onHelp} />
-      </div>
+      {panel && (
+        <WidgetPanel
+          home={home}
+          onToggle={toggle}
+          onReset={reset}
+          onClose={() => setPanel(false)}
+        />
+      )}
+      {WIDGETS.filter((w) => !home.hidden.includes(w.id)).map((w) => (
+        <Movable
+          key={w.id}
+          id={w.id}
+          label={w.label}
+          place={home.places[w.id]}
+          size={home.sizes[w.id]}
+          onChange={change(w.id)}
+        >
+          {widgets[w.id]}
+        </Movable>
+      ))}
     </div>
   );
 }

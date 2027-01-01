@@ -186,21 +186,8 @@ input[type="date"], input[type="time"] {
 .card .task-icon { width: 36px; height: 36px; }
 .dots { font-size: 1.3rem; padding: 0 4px; }
 
-.board {
-  height: 100%;
-  display: grid;
-  grid-template-columns: minmax(220px, 1fr) repeat(3, minmax(180px, 240px));
-  grid-template-rows: auto auto 1fr auto;
-  gap: 12px;
-}
-.board > header { grid-area: 1 / 1; padding-top: 8px; }
-.board > .speech { grid-area: 2 / 1; align-self: start; padding: 14px 18px; font-weight: 700; }
-.board > .add { grid-area: 4 / 1; flex-direction: column; }
-.lane { grid-row: 1 / 5; display: flex; flex-direction: column; gap: 8px; padding: 12px; min-height: 0; overflow-y: auto; }
+.lane { display: flex; flex-direction: column; gap: 8px; padding: 12px; min-height: 0; overflow-y: auto; }
 .lane > * { flex: none; }
-.lane-today { grid-column: 2; }
-.lane-week { grid-column: 3; }
-.lane-anytime { grid-column: 4; }
 
 .agenda {
   height: 100%;
@@ -233,7 +220,6 @@ input[type="date"], input[type="time"] {
 .shower > * { flex: none; }
 
 @media (max-width: 1200px) {
-  .board { grid-template-columns: minmax(180px, 1fr) repeat(3, minmax(0, 210px)); gap: 8px; }
   .lane { padding: 8px; }
   .card .task-icon { display: none; }
   .daily { grid-template-columns: minmax(170px, 1fr) repeat(2, minmax(0, 270px)); }
@@ -344,3 +330,132 @@ button:disabled.primary { opacity: 0.6; cursor: default; }
 .totals strong { display: block; font-size: 1.5rem; font-weight: 800; }
 .projects strong { white-space: nowrap; }
 .months { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* Verre clair, façon Apple : le jardin se voit à travers. */
+.glass {
+  background: linear-gradient(160deg, rgba(255, 253, 240, 0.44), rgba(255, 250, 225, 0.2));
+  backdrop-filter: blur(7px) saturate(1.5);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 8px 28px rgba(40, 55, 15, 0.16), inset 0 1px 1px rgba(255, 255, 255, 0.85), inset 0 -1px 1px rgba(255, 255, 255, 0.3);
+  text-shadow: 0 0 6px rgba(255, 250, 225, 0.95), 0 0 2px rgba(255, 250, 225, 0.9);
+}
+.soft, .chip, .plus {
+  background: linear-gradient(170deg, rgba(255, 255, 255, 0.62), rgba(255, 250, 228, 0.34));
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 2px 8px rgba(40, 55, 15, 0.16), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+.primary { background: linear-gradient(170deg, rgba(104, 138, 62, 0.94), rgba(79, 110, 45, 0.9)); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4); text-shadow: none; }
+.card { background: rgba(255, 253, 240, 0.42); border: 1px solid rgba(255, 255, 255, 0.6); }
+.glass input:not([type]), input[type="date"], input[type="time"] { background: rgba(255, 253, 242, 0.68); text-shadow: none; }
+input::placeholder { color: #4d5f3d; }
+
+.plus { width: 34px; height: 34px; flex: none; border-radius: 50%; font-size: 1.35rem; line-height: 1; }
+.plus:hover { filter: brightness(1.08); }
+.add .plus { align-self: center; }
+.task .choices { flex: none; }
+
+/* Une tâche finie : le rond rebondit et des pétales s'envolent. */
+.check-wrap { position: relative; display: grid; flex: none; }
+.check-wrap .burst { inset: 0; }
+.cheer .check { animation: cheer 0.7s ease-out; }
+@keyframes cheer { 35% { transform: scale(1.35); } 60% { transform: scale(0.92); } }
+.check-wrap .burst i::after { background: #f59fbd; }
+.check-wrap .burst i:nth-child(even)::after { background: #ffd45e; }
+.still .check-wrap .burst { display: none; }
+
+/* Aujourd’hui : des cartes compactes, le choix du déplacement passe en dessous. */
+.tasks { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.task { flex-wrap: wrap; padding: 9px 12px; column-gap: 10px; }
+.task .choices { flex: 0 0 100%; justify-content: center; margin-top: 4px; }
+.tasks .add { padding: 6px; }
+.tasks .more { padding: 6px 14px; }
+.column > * { max-width: 100%; }
+
+/* Accueil : chaque widget se pose où l’on veut. */
+.today { display: block; position: relative; }
+.today > header { position: absolute; top: 0; left: 0; z-index: 5; padding-top: 8px; pointer-events: none; }
+.today > header button { pointer-events: auto; margin-top: 6px; text-shadow: none; }
+.widget { position: absolute; cursor: grab; touch-action: none; user-select: none; }
+.widget { width: max-content; }
+.widget-body { zoom: var(--zoom, 1); }
+.widget:hover, .widget:focus-within { z-index: 3; }
+.widget.dragging { z-index: 4; cursor: grabbing; }
+.w-tasks .widget-body { width: clamp(280px, 26vw, 340px); }
+.w-timer .widget-body { width: clamp(270px, 24vw, 320px); }
+.w-water .widget-body { width: 240px; }
+.w-mood .widget-body { width: 300px; }
+.w-speech .widget-body { max-width: 320px; }
+.w-speech .speech { padding: 14px 20px; font-weight: 700; font-size: 1.1rem; border-bottom-left-radius: 6px; }
+@media (max-width: 1200px) {
+  .w-water .widget-body { width: 200px; }
+  .w-mood .widget-body { width: 290px; }
+}
+/* Le coin qui agrandit : un petit arc, visible seulement quand on s’approche. */
+.resize { position: absolute; width: 22px; height: 22px; opacity: 0; border: 0 solid #fffdf0; filter: drop-shadow(0 1px 2px rgba(40, 55, 15, 0.7)); transition: opacity 0.3s; }
+.widget:hover > .resize, .resize:focus-visible { opacity: 0.95; }
+.resize.down { bottom: -4px; border-bottom-width: 4px; }
+.resize.up { top: -4px; border-top-width: 4px; }
+.resize.right { right: -4px; border-right-width: 4px; }
+.resize.left { left: -4px; border-left-width: 4px; }
+.resize.down.right { cursor: nwse-resize; border-bottom-right-radius: 20px; }
+.resize.up.left { cursor: nwse-resize; border-top-left-radius: 20px; }
+.resize.down.left { cursor: nesw-resize; border-bottom-left-radius: 20px; }
+.resize.up.right { cursor: nesw-resize; border-top-right-radius: 20px; }
+
+/* Tâches : les mêmes widgets libres. Voici leurs places d’origine. */
+.board { height: 100%; position: relative; --lane: clamp(190px, 18vw, 260px); }
+.board > header { position: absolute; top: 0; left: 0; z-index: 2; pointer-events: none; }
+.board > header button { pointer-events: auto; margin-top: 6px; text-shadow: none; }
+.w-note .widget-body, .w-add .widget-body { width: 232px; }
+.w-note { left: 0; top: 158px; }
+.w-add { left: 0; bottom: 0; }
+.w-add .add { flex-direction: column; }
+.w-note .speech { padding: 14px 18px; font-weight: 700; }
+.w-lane-today, .w-lane-week, .w-lane-anytime { top: 28vh; }
+.w-lane-today { left: calc((100% - var(--lane)) * 0.36); }
+.w-lane-week { left: calc((100% - var(--lane)) * 0.68); }
+.w-lane-anytime { left: calc(100% - var(--lane)); }
+.board .widget-body > .lane { width: var(--lane); margin: 0; max-height: calc(66vh / var(--zoom, 1)); }
+
+.widgets-panel { position: absolute; top: 118px; left: 0; z-index: 6; width: 290px; max-height: calc(100% - 118px); overflow-y: auto; padding: 14px 16px; display: grid; gap: 7px; font-size: 0.9rem; }
+.glass.widgets-panel { background: rgba(255, 251, 233, 0.94); color: #23381a; text-shadow: none; }
+.styles { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.swatch { padding: 8px 6px; border-radius: 14px; font-size: 0.8rem; border: 2px solid transparent; }
+.swatch[aria-pressed="true"] { border-color: #3f6a24; }
+.swatch-verre { background: linear-gradient(140deg, rgba(190, 220, 160, 0.55), rgba(255, 255, 255, 0.5)); }
+.swatch-creme { background: #f8f0cf; }
+.swatch-argile { background: #c9dc93; box-shadow: inset 0 -4px 0 rgba(70, 100, 30, 0.25); }
+.swatch-nuit { background: #2c3a2a; color: #f6f3dc; }
+
+/* Projet : tout simple. */
+.timer input:not([type]) { font-size: 0.9rem; }
+.timer form .row > button { flex: 1; font-size: 0.9rem; }
+.projects-list { display: flex; flex-wrap: wrap; gap: 6px; max-height: 84px; overflow-y: auto; }
+.projects-list button { padding: 5px 12px; font-size: 0.85rem; white-space: normal; }
+
+/* Tâches : on glisse une carte d’une colonne à l’autre. */
+.lane .card { cursor: grab; touch-action: none; user-select: none; }
+.card.lifted { opacity: 0.4; }
+.lane.over { outline: 3px dashed rgba(255, 255, 255, 0.95); outline-offset: -6px; }
+.drag-ghost { position: fixed; z-index: 30; pointer-events: none; translate: -50% -50%; rotate: -2deg; max-width: 220px; padding: 10px 16px; border-radius: 18px; background: rgba(255, 252, 232, 0.96); box-shadow: 0 10px 24px rgba(40, 55, 15, 0.3); font-weight: 800; }
+
+/* Les styles au choix (le verre clair est celui d’origine). */
+:root[data-style="creme"] .glass:not(.widgets-panel) { background: rgba(251, 246, 224, 0.96); backdrop-filter: none; text-shadow: none; border-color: rgba(120, 140, 80, 0.35); }
+:root[data-style="argile"] .glass:not(.widgets-panel) { background: linear-gradient(165deg, #e4efbd, #c4d98c); backdrop-filter: none; text-shadow: none; border: 0; border-radius: 30px; box-shadow: 0 10px 0 -2px rgba(108, 136, 56, 0.9), 0 16px 26px rgba(40, 55, 15, 0.3), inset 0 4px 6px rgba(255, 255, 255, 0.7), inset 0 -6px 10px rgba(90, 120, 40, 0.28); }
+:root[data-style="argile"] .card { background: rgba(255, 252, 228, 0.85); }
+:root[data-style="nuit"] .glass:not(.widgets-panel) { --ink: #f6f3dc; color: #f6f3dc; background: rgba(30, 42, 28, 0.66); border-color: rgba(255, 255, 255, 0.22); text-shadow: none; }
+:root[data-style="nuit"] .glass:not(.widgets-panel) :is(.soft, .chip, .plus, .card, input) { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.3); color: #f6f3dc; box-shadow: none; }
+:root[data-style="nuit"] .glass:not(.widgets-panel) input::placeholder { color: #d3d6bd; }
+:root[data-style="nuit"] .menu .brand span { color: #cfe3a3; }
+:root[data-style="nuit"] .glass:not(.widgets-panel) .check:not([aria-pressed="true"]) { background: rgba(255, 255, 255, 0.18); }
+
+.tints { display: flex; gap: 6px; }
+.tint { width: 32px; height: 32px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.9); box-shadow: 0 2px 6px rgba(40, 55, 15, 0.25); font-weight: 800; color: #23381a; }
+.tint[aria-pressed="true"] { border-color: #3f6a24; }
+
+/* La couleur choisie teinte chaque style. */
+:root { --tint: #c4d98c; }
+:root[data-style="argile"] .glass:not(.widgets-panel) { background: linear-gradient(165deg, color-mix(in srgb, var(--tint) 55%, white), var(--tint)); box-shadow: 0 10px 0 -2px color-mix(in srgb, var(--tint) 68%, #38401c), 0 16px 26px rgba(40, 55, 15, 0.3), inset 0 4px 6px rgba(255, 255, 255, 0.7), inset 0 -6px 10px color-mix(in srgb, var(--tint) 60%, transparent); }
+:root[data-tint][data-style="verre"] .glass:not(.widgets-panel) { background: linear-gradient(160deg, color-mix(in srgb, var(--tint) 68%, transparent), color-mix(in srgb, var(--tint) 38%, transparent)); }
+:root[data-tint][data-style="creme"] .glass:not(.widgets-panel) { background: color-mix(in srgb, var(--tint) 42%, #fffaf0); }
+:root[data-tint][data-style="nuit"] .glass:not(.widgets-panel) { background: color-mix(in srgb, var(--tint) 30%, rgba(22, 28, 30, 0.8)); }

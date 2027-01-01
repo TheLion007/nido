@@ -61,52 +61,61 @@ export default function ProjectTimer({ onYouTube }: { onYouTube: () => void }) {
     await reload();
   }
 
-  async function choose(e: FormEvent) {
-    e.preventDefault();
-    if (!name.trim()) return;
+  // Choisir un projet arrête doucement celui d’avant.
+  async function use(projectName: string, projectCategory: Project["category"]) {
     await stopSessions();
-    await setSetting("current_project", await saveProject(name.trim(), category));
+    await setSetting("current_project", await saveProject(projectName, projectCategory));
+    setName("");
     setEditing(false);
     await reload();
   }
 
-  function openEditor() {
-    setName(current?.name ?? "");
-    setCategory(current?.category ?? "work");
-    setEditing(!editing);
+  function create(e: FormEvent) {
+    e.preventDefault();
+    if (name.trim()) use(name.trim(), category);
   }
+
+  const kind = (c: Project["category"]) => (c === "work" ? "💼 Travail" : "🎮 Jeu");
 
   return (
     <section className="timer glass">
       <h3>Ton temps de projet</h3>
-      <button className="chip" onClick={openEditor} aria-expanded={editing}>
-        {current ? `${current.name} · ${current.category === "work" ? "travail" : "jeu"}` : "Choisir un projet"}
+      <button className="chip" onClick={() => setEditing(!editing)} aria-expanded={editing}>
+        {current ? `${current.name} · ${current.category === "work" ? "travail" : "jeu"}` : "+ Choisir un projet"}
       </button>
       {editing && (
-        <form onSubmit={choose}>
+        <form onSubmit={create}>
+          {list.length > 0 && (
+            <div className="projects-list">
+              {list.map((p) => (
+                <button
+                  type="button"
+                  key={p.id}
+                  className={p.id === current?.id ? "primary" : "soft"}
+                  onClick={() => use(p.name, p.category)}
+                >
+                  {p.category === "work" ? "💼" : "🎮"} {p.name}
+                </button>
+              ))}
+            </div>
+          )}
           <input
-            list="projects"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Nom du projet"
-            aria-label="Nom du projet"
+            onKeyDown={(e) => e.key === "Escape" && setEditing(false)}
+            placeholder="Nouveau projet ? Son nom"
+            aria-label="Nom du nouveau projet"
             maxLength={40}
             autoFocus
           />
-          <datalist id="projects">
-            {list.map((p) => (
-              <option key={p.id} value={p.name} />
-            ))}
-          </datalist>
-          <div className="row" role="radiogroup" aria-label="Catégorie">
+          <div className="row" role="group" aria-label="C’est plutôt">
             {(["work", "play"] as const).map((c) => (
-              <label key={c} className="radio">
-                <input type="radio" checked={category === c} onChange={() => setCategory(c)} />
-                {c === "work" ? "Travail" : "Jeu"}
-              </label>
+              <button type="button" key={c} className={category === c ? "primary" : "soft"} aria-pressed={category === c} onClick={() => setCategory(c)}>
+                {kind(c)}
+              </button>
             ))}
-            <button className="soft">Garder</button>
           </div>
+          <button className="soft wide">C’est parti</button>
         </form>
       )}
       <div className="clock">{clock(total)}</div>
