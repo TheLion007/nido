@@ -12,6 +12,22 @@ Un grand jardin 3D en pâte à modeler, et par-dessus, seulement ce dont tu as b
 Gratuite et sans compte, sans clé d'API. Tes données restent sur ton ordinateur.
 Nido marche hors ligne ; seul le lecteur YouTube a besoin d'internet.
 
+![La page Aujourd'hui](docs/images/aujourdhui.jpg)
+
+## En images
+
+| Le jardin | Acheter avec des graines |
+| --- | --- |
+| ![Le jardin](docs/images/jardin.jpg) | ![L'aperçu avant l'achat](docs/images/apercu.jpg) |
+
+| Les tâches | Les paramètres |
+| --- | --- |
+| ![Les tâches](docs/images/taches.jpg) | ![Les paramètres](docs/images/parametres.jpg) |
+
+Cinq décors : été, printemps, automne, hiver et japonais.
+
+![Les cinq décors](docs/images/decors.jpg)
+
 ## Les pages
 
 - **Aujourd'hui** : trois tâches, un verre d'eau, ton humeur (jamais obligatoire), la respiration
@@ -21,23 +37,33 @@ Nido marche hors ligne ; seul le lecteur YouTube a besoin d'internet.
 - **Tâches** : Aujourd'hui, Cette semaine, Quand tu veux, et on glisse une tâche de l'un à l'autre. Nido propose un jour avec des règles
   simples, sans IA.
 - **Agenda** : tes rendez-vous.
-- **Jardin** : un objet à poser toutes les 5 tâches faites, cinq décors.
+- **Jardin** : chaque tâche faite donne une graine 🌱, et les graines achètent des objets (on les voit dans le jardin
+  avant). Cinq décors, seize objets chacun ; la rose blanche vient tout à la fin. Le jardin bouge
+  doucement (papillons, neige, pétales) ; « Animations » coupe tout.
 - **Quotidien** : eau, douche, rappel pour demain, ce que tu as fait.
 - **Bilan du mois** : temps de travail et de jeu, temps par projet, mois passés.
 - **Aide** : elle n'apparaît que les jours où tu choisis « angoissé » ou « pas bien ».
   Respiration, bulles, journal intime et personne de confiance.
 - **Jardin zen** : toujours accessible en bas du menu.
+- **Paramètres** : vérifier s'il y a une nouvelle version, exporter et importer tes données,
+  choisir le dossier où elles sont rangées.
 
 Nido ne remplace pas une aide. N'hésite pas à contacter une personne de confiance.
 
 ## Installer
 
-Lance `Nido_0.1.0_x64-setup.exe`. L'installateur n'est pas signé : Windows peut afficher
+Télécharge `Nido_0.2.0_x64-setup.exe` sur la page « Releases » de ce dépôt, puis lance-le.
+Nido est pour Windows ; la version mobile n'existe pas encore. L'installateur n'est pas signé : Windows peut afficher
 « Windows a protégé votre ordinateur » (« Informations complémentaires », puis « Exécuter quand même »).
 Nido utilise WebView2, déjà présent sur Windows 11 ; s'il manque, l'installateur le télécharge.
 
-Tes données sont dans `%APPDATA%\app.nido.desktop` (le fichier `nido.db`). Pour les sauvegarder,
-ferme Nido et copie ce dossier.
+Tes données sont dans `%APPDATA%\app.nido.desktop` (le fichier `nido.db`), ou dans le dossier choisi
+dans les Paramètres. Pour les sauvegarder, utilise « Exporter mes données ».
+
+## Serveur et version mobile
+
+Nido ne se synchronise pas encore. [docs/serveur.md](docs/serveur.md) explique comment préparer un serveur
+pour la future version mobile, et ce qui restera à écrire.
 
 ## Le journal intime
 
@@ -47,7 +73,7 @@ Les autres données (tâches, agenda, humeur…) ne sont pas chiffrées.
 
 ## Le jardin
 
-Le nombre de tâches par objet se change dans `src/garden/catalog.ts` (`TASKS_PER_OBJECT`).
+Les prix en graines se changent dans `src/garden/catalog.ts` (`PRICES`).
 Les cinq décors sont livrés avec l'appli (`src/assets/decors`). Pour remplacer une image ou ajouter
 des objets et des décors, dépose des images dans le dossier ouvert par « Mon dossier d'images »
 (page Jardin) : voir `LISTE-IMAGES.md`.
@@ -86,7 +112,7 @@ Les données de cet aperçu sont séparées de celles de l'appli.
 - `src/garden` : le jardin
 - `src/db` : les données
 - `src-tauri` : l'appli Windows (Tauri 2) et le schéma SQLite
-- `outils/jardin3d` : la fabrication des images 3D
+- `outils/jardin3d` : la fabrication des images 3D (`scene.py` rend les objets dans leur décor)
 
 Chaque enregistrement a un identifiant unique, une date de modification et une suppression douce,
 pour permettre une synchronisation plus tard.

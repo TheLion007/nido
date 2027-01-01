@@ -1,3 +1,4 @@
+mod data;
 mod garden;
 
 use tauri_plugin_sql::{Migration, MigrationKind};
@@ -29,19 +30,40 @@ pub fn run() {
         description: "aide et journal",
         sql: include_str!("../migrations/005_aide.sql"),
         kind: MigrationKind::Up,
+    }, Migration {
+        version: 6,
+        description: "graines",
+        sql: include_str!("../migrations/006_graines.sql"),
+        kind: MigrationKind::Up,
     }];
 
+    let context = tauri::generate_context!();
+    let home = data::Home::of(&context.config().identifier);
+    let database = home.url();
+
     tauri::Builder::default()
+        .manage(home)
+        .plugin(tauri_plugin_dialog::init())
         .plugin(
             tauri_plugin_sql::Builder::default()
-                .add_migrations("sqlite:nido.db", migrations)
+                .add_migrations(&database, migrations)
                 .build(),
         )
         .invoke_handler(tauri::generate_handler![
             garden::garden_files,
             garden::garden_image,
-            garden::garden_open
+            garden::garden_open,
+            data::data_folder,
+            data::data_usual,
+            data::data_url,
+            data::data_pick,
+            data::data_set_aside,
+            data::data_use,
+            data::export_save,
+            data::import_open,
+            data::backup_write,
+            data::open_releases
         ])
-        .run(tauri::generate_context!())
+        .run(context)
         .expect("Nido n'a pas pu démarrer");
 }

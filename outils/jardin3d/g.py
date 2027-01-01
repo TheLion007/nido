@@ -207,8 +207,10 @@ def snowpad(mat):
                  (random.uniform(.12, .22), .14, random.uniform(.07, .11)), mat, amp=.18, sub=3)
     return proto(f)
 
-exec(open(os.path.join(os.path.dirname(__file__), 'objets.py')).read())
+exec(open(os.path.join(os.path.dirname(__file__), 'objets.py'), encoding='utf-8').read())
 exec(open(os.path.join(os.path.dirname(__file__), 'fonds.py')).read())
+for _f in ('details.py', 'plus.py'):
+    exec(open(os.path.join(os.path.dirname(__file__), _f), encoding='utf-8').read())
 
 # ---------------------------------------------------------------- scene et rendu
 def reset():
@@ -311,24 +313,14 @@ if __name__ == '__main__':
         items = [(n, f, '') for n, f in RESIDENTS.items()] + [(n, f, 'objets/') for n, f in OBJETS[decor].items()]
         for name, fn, sub in items:
             if only and name not in only: continue
-            random.seed(sum(map(ord, name + decor)))
-            reset(); fn(decor)
-            P = PAL[decor]
-            lights(P['sky'][0], P['sky'][1], P['sun'], sun=3.2, amb=.7)
-            if mode == 'glb':
-                os.makedirs(f'{OUT}/modeles3d/{decor}', exist_ok=True)
-                for o in bpy.context.scene.objects: o.select_set(o.type in ('CURVE', 'MESH'))
-                courbes = [o for o in bpy.context.scene.objects if o.type == 'CURVE']
-                if courbes:
-                    bpy.ops.object.select_all(action='DESELECT')
-                    for o in courbes: o.select_set(True)
-                    bpy.context.view_layer.objects.active = courbes[0]
-                    bpy.ops.object.convert(target='MESH')
-                bpy.ops.object.select_all(action='DESELECT')
-                for o in bpy.context.scene.objects: o.select_set(o.type == 'MESH')
-                bpy.ops.export_scene.gltf(use_selection=True, filepath=f'{OUT}/modeles3d/{decor}/{name}.glb', export_apply=True)
-            else:
+            for clin in (False, True) if name in CLIGNENT else (False,):
+                globals()['CLIN'] = clin
+                random.seed(sum(map(ord, name + decor)))
+                reset(); fn(decor)
+                P = PAL[decor]
+                lights(P['sky'][0], P['sky'][1], P['sun'], sun=3.2, amb=.7)
                 frame_square()
-                size = 400 if petit else 1024
+                # Les images neuves sont plus petites : elles s'affichent en petit dans le jardin.
+                size = 400 if petit else 1024 if not sub else 640
                 recadrer()
-                render(f'{base}/{sub}{name}.png', size, size, 16 if petit else 32, True)
+                render(f'{base}/{sub}{name}{".clin" if clin else ""}.png', size, size, 16 if petit else 32, True)

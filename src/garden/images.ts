@@ -17,9 +17,13 @@ export async function listGardenFiles(): Promise<string[]> {
   versions.clear();
   files.forEach(([path, version]) => versions.set(path, version));
   const mine = files.map(([path]) => path);
+  // Une image remplacée par la tienne ne cligne plus avec les yeux de l'ancienne.
   const replaced = new Set(mine.map(noExtension));
-  return [...mine, ...[...bundled.keys()].filter((path) => !replaced.has(noExtension(path)))].sort();
+  return [...mine, ...[...bundled.keys()].filter((path) => !replaced.has(noExtension(path).replace(/\.clin$/, "")))].sort();
 }
+
+/** Une image déposée par toi, et non livrée avec Nido. */
+export const isMine = (path: string) => versions.has(path);
 
 /** Change quand l'image est remplacée. */
 export const imageKey = (path: string) => `${path}@${versions.get(path) ?? 0}`;

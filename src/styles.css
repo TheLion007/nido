@@ -233,13 +233,71 @@ input[type="date"], input[type="time"] {
 .piece.ghost { opacity: 0.55; filter: brightness(1.15) drop-shadow(0 0 10px #fffbe0); }
 .piece.tag { padding: 4px 10px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; white-space: nowrap; }
 @keyframes appear { from { opacity: 0; } }
+
+/* Le jardin vivant : des mouvements lents, qu'on peut couper avec les animations. */
+.move { display: block; position: relative; transform-origin: 50% 100%; }
+.move img { display: block; width: 100%; }
+.move .lids { position: absolute; inset: 0; height: 100%; opacity: 0; animation: blink 7s linear infinite; }
+.breathe { animation: breathe 5.5s ease-in-out infinite; }
+.sway { animation: sway 7s ease-in-out infinite; }
+.kite { animation: kite 11s ease-in-out infinite; }
+.flutter { animation: wander 19s ease-in-out infinite; transform-origin: 50% 50%; }
+.flutter img { animation: flap 1.5s ease-in-out infinite; }
+.hover { animation: wander 14s ease-in-out infinite; }
+.drift { animation: drift 10s ease-in-out infinite; transform-origin: 50% 50%; }
+.stroll { animation: stroll 26s ease-in-out infinite; }
+.waddle { animation: waddle 6s ease-in-out infinite; }
+.hop { animation: hop 9s ease-in-out infinite; }
+@keyframes blink { 0%, 93%, 97%, 100% { opacity: 0; } 94%, 96% { opacity: 1; } }
+@keyframes breathe { 50% { transform: scale(1.012, 1.03); } }
+@keyframes sway { 0%, 100% { transform: rotate(-1.4deg); } 50% { transform: rotate(1.4deg); } }
+@keyframes kite { 0%, 100% { transform: translate(0, 0) rotate(-6deg); } 50% { transform: translate(18%, -12%) rotate(7deg); } }
+@keyframes wander {
+  0%, 100% { transform: translate(0, 0) rotate(-3deg); }
+  25% { transform: translate(55%, -30%) rotate(6deg); }
+  50% { transform: translate(95%, 8%) rotate(2deg); }
+  75% { transform: translate(30%, 26%) rotate(-6deg); }
+}
+@keyframes flap { 50% { transform: scaleX(0.74); } }
+@keyframes drift { 50% { transform: translate(6%, 10%) rotate(5deg); } }
+@keyframes stroll { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-22%); } }
+@keyframes waddle { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+@keyframes hop { 0%, 80%, 100% { transform: translateY(0) scale(1); } 84% { transform: scale(1.04, 0.94); } 90% { transform: translateY(-14%) scale(0.98, 1.03); } 96% { transform: scale(1.03, 0.96); } }
+
+.ambient { position: absolute; inset: 0; z-index: 80; overflow: hidden; pointer-events: none; }
+.still .ambient { display: none; }
+.ambient span { position: absolute; top: -3%; }
+.snow { width: 7px; height: 7px; border-radius: 50%; background: #fff; opacity: 0.85; box-shadow: 0 0 6px #fff; animation: fall 26s linear infinite; }
+.petal { width: 11px; height: 8px; border-radius: 80% 0 80% 0; background: #f7b9cc; animation: fall 30s linear infinite; }
+.leaf { width: 14px; height: 10px; border-radius: 90% 0 90% 0; background: #d9662a; animation: fall 32s linear infinite; }
+.leaf.c1 { background: #e0a93c; }
+.leaf.c2 { background: #a8522e; }
+.petal.c1 { background: #ffe0e9; }
+@keyframes fall {
+  0% { transform: translate(0, 0) rotate(0); }
+  33% { transform: translate(38px, 35vh) rotate(140deg); }
+  66% { transform: translate(-30px, 70vh) rotate(260deg); }
+  100% { transform: translate(14px, 108vh) rotate(420deg); }
+}
+.firefly { width: 5px; height: 5px; border-radius: 50%; background: #fff3a8; box-shadow: 0 0 10px 3px rgba(255, 233, 120, 0.8); animation: glow 17s ease-in-out infinite; }
+@keyframes glow { 0%, 100% { opacity: 0.15; transform: translate(0, 0); } 35% { opacity: 1; transform: translate(40px, -30px); } 70% { opacity: 0.35; transform: translate(-25px, -12px); } }
+.butterfly { width: 16px; height: 13px; animation: flit 34s ease-in-out infinite; }
+.butterfly::before, .butterfly::after { content: ""; position: absolute; top: 0; width: 8px; height: 13px; border-radius: 80% 80% 60% 60%; background: #ffd25a; transform-origin: 100% 50%; animation: wing 0.9s ease-in-out infinite; }
+.butterfly::before { left: 0; rotate: -18deg; }
+.butterfly::after { left: 8px; rotate: 18deg; transform-origin: 0 50%; }
+.butterfly.c1::before, .butterfly.c1::after { background: #a9cff2; }
+.butterfly.c2::before, .butterfly.c2::after { background: #f8b8cc; }
+@keyframes wing { 50% { transform: scaleX(0.3); } }
+@keyframes flit { 0%, 100% { transform: translate(0, 0); } 20% { transform: translate(12vw, -9vh); } 45% { transform: translate(20vw, 6vh); } 70% { transform: translate(4vw, 10vh); } 85% { transform: translate(-8vw, -3vh); } }
 .garden-page { height: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 .garden-page > header { padding-top: 8px; }
 .worm { align-self: flex-end; padding: 12px 18px; font-weight: 700; max-width: 320px; border-bottom-right-radius: 6px; }
 .catalogue { margin-top: auto; align-self: stretch; padding: 12px 14px; display: grid; gap: 8px; min-width: 0; }
 .catalogue p { font-weight: 700; flex: 1 1 200px; min-width: 0; }
-.objects { display: flex; gap: 8px; overflow-x: auto; padding: 2px; }
-.object { flex: 1 0 94px; min-width: 0; display: grid; justify-items: center; gap: 2px; padding: 4px 6px; border-radius: 16px; background: rgba(255, 252, 232, 0.82); }
+.shelf { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.shelf .arrow { flex: none; padding: 6px 11px; font-size: 1.3rem; line-height: 1; }
+.objects { flex: 1; display: flex; gap: 8px; overflow-x: auto; padding: 2px; scrollbar-width: none; }
+.object { flex: 1 0 94px; min-width: 0; display: grid; justify-items: center; gap: 2px; padding: 4px 6px; border-radius: 16px; background: rgba(255, 252, 232, 0.9); color: #23381a; text-shadow: none; }
 .object:disabled { cursor: default; }
 .object.later .thumb { opacity: 0.45; }
 .object.ready { outline: 2px solid var(--leaf); outline-offset: -2px; }
@@ -482,3 +540,49 @@ input::placeholder { color: #4d5f3d; }
 :root[data-tint][data-style="verre"] .glass:not(.widgets-panel) { background: linear-gradient(160deg, color-mix(in srgb, var(--tint) 68%, transparent), color-mix(in srgb, var(--tint) 38%, transparent)); }
 :root[data-tint][data-style="creme"] .glass:not(.widgets-panel) { background: color-mix(in srgb, var(--tint) 42%, #fffaf0); }
 :root[data-tint][data-style="nuit"] .glass:not(.widgets-panel) { background: color-mix(in srgb, var(--tint) 30%, rgba(22, 28, 30, 0.8)); }
+
+/* Paramètres */
+.settings { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; align-content: start; max-height: 100%; overflow-y: auto; }
+.settings > header, .settings > .note { grid-column: 1 / -1; }
+.settings > .note { padding: 10px 14px; font-weight: 700; overflow-wrap: anywhere; }
+.settings .card { padding: 16px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.settings .row { flex-wrap: wrap; }
+.settings .confirm { display: grid; gap: 8px; padding: 10px; border-radius: 14px; background: rgba(255, 252, 232, 0.8); font-weight: 700; }
+.path { font-size: 0.85rem; overflow-wrap: anywhere; user-select: text; }
+.menu .settings-door { flex: none; font-size: 0.9rem; }
+.seed-count { flex: none; display: grid; justify-items: center; padding: 6px 8px; border-radius: 16px; background: rgba(255, 250, 225, 0.75); border: 1px solid rgba(255, 255, 255, 0.7); }
+.seed-count span { font-size: 1.35rem; font-weight: 800; animation: seed-pop 1.2s ease-out; }
+.seed-count small { font-size: 0.75rem; font-weight: 700; }
+@keyframes seed-pop { 40% { transform: scale(1.25); } }
+/* Un objet rendu dans son décor : posé au pixel près. */
+.piece.in-scene { transform: none; }
+.piece.in-scene .move, .piece.in-scene .move img { height: 100%; }
+
+/* Les graines et l'aperçu avant achat */
+.object.seen { outline: 3px solid #c8892e; outline-offset: -3px; }
+.object.placed { opacity: 0.75; }
+.preview-card { align-self: flex-end; width: 230px; padding: 14px; display: grid; gap: 8px; justify-items: center; text-align: center; font-weight: 700; }
+.preview-card.left { align-self: flex-start; margin-top: auto; }
+.preview-card img { max-width: 130px; max-height: 110px; }
+.piece.preview { filter: drop-shadow(0 0 6px #fff6c2) drop-shadow(0 0 16px #ffd45e); animation: glimmer 2.4s ease-in-out infinite; }
+@keyframes glimmer { 50% { opacity: 0.72; } }
+.seed-toast { position: fixed; left: 50%; bottom: 14%; translate: -50% 0; z-index: 30; padding: 12px 20px; font-weight: 800; pointer-events: none; animation: seed 2.6s ease-out forwards; }
+@keyframes seed { 0% { opacity: 0; transform: translateY(20px) scale(0.9); } 15% { opacity: 1; transform: none; } 75% { opacity: 1; } 100% { opacity: 0; transform: translateY(-40px); } }
+
+/* La vie qui te répond : ronron, fête d'un achat, mots de l'oisillon. */
+.life { position: absolute; inset: 0; z-index: 200; pointer-events: none; }
+.life p { position: absolute; padding: 10px 16px; font-weight: 700; }
+.bird-words { left: 31%; top: 24%; max-width: 250px; border-bottom-left-radius: 6px; animation: appear 0.6s ease-out; }
+.cat-words { translate: -50% -30px; white-space: nowrap; animation: appear 0.8s ease-out; }
+.cat-words span { display: inline-block; animation: doze 1.6s ease-in-out infinite; }
+.cat-words span:nth-child(2) { animation-delay: 0.3s; }
+.cat-words span:nth-child(3) { animation-delay: 0.6s; }
+@keyframes doze { 50% { transform: translateY(-6px); opacity: 0.6; } }
+.party { position: absolute; }
+.party span { position: absolute; font-size: 1.4rem; opacity: 0; animation: party 1.8s ease-out forwards; }
+@keyframes party {
+  0% { opacity: 0; transform: rotate(var(--a)) translateY(0) rotate(calc(-1 * var(--a))) scale(0.4); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(var(--a)) translateY(-110px) rotate(calc(-1 * var(--a))) scale(1.1); }
+}
+.still .party { display: none; }

@@ -71,7 +71,10 @@ export async function setTaskDone(id: string, done: boolean) {
   const db = await getDb();
   await db.execute("UPDATE task SET done_at = $1, updated_at = $2 WHERE id = $3", [done ? now() : null, now(), id]);
   if (done) {
+    // Une tâche donne sa graine une seule fois, même si on la décoche puis la recoche.
+    const had = await db.select("SELECT id FROM garden_credit WHERE id = $1", [id]);
     await db.execute("INSERT OR IGNORE INTO garden_credit (id, created_at, updated_at) VALUES ($1, $2, $2)", [id, now()]);
+    if (!had.length) window.dispatchEvent(new Event("nido:graine"));
   }
 }
 
@@ -275,19 +278,21 @@ export interface Placed {
   decor: string;
   object: string;
   slot: number;
+  /** En graines. */
+  price: number;
 }
 
 export async function placedItems(): Promise<Placed[]> {
   const db = await getDb();
-  return db.select<Placed>("SELECT decor, object, slot FROM garden_item WHERE deleted_at IS NULL ORDER BY created_at");
+  return db.select<Placed>("SELECT decor, object, slot, price FROM garden_item WHERE deleted_at IS NULL ORDER BY created_at");
 }
 
-export async function placeItem({ decor, object, slot }: Placed) {
+export async function placeItem({ decor, object, slot, price }: Placed) {
   const db = await getDb();
   const at = now();
   await db.execute(
-    "INSERT OR IGNORE INTO garden_item (id, decor, object, slot, created_at, updated_at) VALUES ($1, $2, $3, $4, $5, $5)",
-    [uid(), decor, object, slot, at],
+    "INSERT OR IGNORE INTO garden_item (id, decor, object, slot, price, created_at, updated_at) VALUES ($1, $2, $3, $4, $5, $6, $6)",
+    [uid(), decor, object, slot, price, at],
   );
 }
 

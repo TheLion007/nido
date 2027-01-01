@@ -257,25 +257,86 @@ def lointain(decor, P, bois, path_x):
     lumiere = M('FFC45E', .4, emit=3.2, bump=0)
     toit = M('F4F8FF', .55) if hiver else M({'japonais': '9E3B33', 'automne': '8A3B22'}.get(decor, 'C4603F'), .7, bump=.7)
 
+    poutre = M('7A5030', .85, bump=.8)
+    tuiles = [M(c, .75, bump=.9) for c in (['F4F8FF', 'E3ECF7', 'FFFFFF'] if hiver else
+              {'japonais': ['9E3B33', 'B5473C', '832E28'], 'automne': ['8A3B22', 'A5492A', '73301C']}.get(decor, ['C4603F', 'D4734C', 'A94E33']))]
+    pierre = [M(c, .95, bump=1.0) for c in (P['stone'], 'B8AD9C', 'A39787')]
+
     def toiture(z, demi, haut):
-        cyl((mx, my, z + haut / 2), demi * 1.42, haut, toit, r2=.08, bev=.12, rot=(0, 0, math.pi / 4), seg=4)
+        """toit a quatre pans couvert de tuiles rondes, rang par rang"""
+        cyl((mx, my, z + haut / 2), demi * 1.38, haut, toit, r2=.06, bev=.06, rot=(0, 0, math.pi / 4), seg=4)
+        rangs = max(4, int(haut / .15))
+        for k in range(rangs):
+            u = k / rangs
+            c = demi * (1 - u) + .06 * u
+            zz = z + haut * u + .03
+            n = max(2, int(2 * c / .17))
+            for i in range(n):
+                t = -c + 2 * c * (i + .5) / n
+                for x, y, rz in ((mx + t, my - c, 0), (mx - c, my + t, math.pi / 2), (mx + c, my + t, math.pi / 2)):
+                    ball((x, y, zz), (.1, .07, .055), random.choice(tuiles), rot=(0, 0, rz))
+        for sx in (-1, 1):
+            tube([(mx + sx * demi, my - demi, z + .05), (mx, my, z + haut + .02)], .06, tuiles[2])
 
     if jap:
         for k in range(3):
             w, z = 1.25 - k * .27, mz + k * 1.05
             box((mx, my, z + .42), (w * 1.5, w * 1.3, .84), mur, bev=.08)
-            box((mx, my - w * .66, z + .38), (.32, .06, .5), lumiere if k else porte, bev=.02)
+            for sx in (-1, -.34, .34, 1):
+                box((mx + sx * w * .74, my - w * .66, z + .42), (.07, .06, .84), poutre, bev=.015)
+            box((mx, my - w * .66, z + .38), (.32, .07, .5), lumiere if k else porte, bev=.02)
+            box((mx, my - w * .7, z + .38), (.03, .03, .5), poutre, bev=.008)
+            box((mx, my - w * .68, z + .1), (w * 1.7, .14, .05), poutre, bev=.015)
             toiture(z + .8, w * 1.12, .45)
-        ball((mx, my, mz + 3.75), .12, M('E0A93C', .4))
+        cyl((mx, my, mz + 3.62), .04, .3, M('E0A93C', .4))
+        ball((mx, my, mz + 3.82), .12, M('E0A93C', .4))
     else:
-        box((mx, my, mz + .75), (2.5, 1.9, 1.5), mur, bev=.14)
-        toiture(mz + 1.45, 1.55, 1.25)
-        box((mx + .75, my + .1, mz + 2.4), (.34, .34, .8), M(P['stone'], .9), bev=.06)
-        box((mx, my - .97, mz + .5), (.55, .08, 1.0), porte, bev=.04)
-        for dx in (-.75, .75):
-            box((mx + dx, my - .97, mz + .85), (.46, .08, .46), lumiere, bev=.03)
-            box((mx + dx, my - 1.02, mz + .85), (.05, .04, .5), porte, bev=.01)
-            box((mx + dx, my - 1.02, mz + .85), (.5, .04, .05), porte, bev=.01)
+        box((mx, my, mz + .75), (2.5, 1.9, 1.5), mur, bev=.12)
+        for i in range(70):  # soubassement en pierres
+            x = -1.25 + 2.5 * (i % 14 + random.uniform(.2, .8)) / 14
+            lump((mx + x, my - .96, mz + .06 + (i % 5) * .07), (.11, .07, .055), random.choice(pierre), amp=.2, sub=2)
+        for x in (-1.22, -.4, .4, 1.22):  # colombages
+            box((mx + x, my - .96, mz + .9), (.09, .06, 1.15), poutre, bev=.015)
+        for z in (.4, 1.43):
+            box((mx, my - .97, mz + z), (2.54, .06, .09), poutre, bev=.015)
+        toiture(mz + 1.48, 1.52, 1.25)
+        for i in range(30):  # cheminee en briques
+            z = mz + 1.95 + (i // 3) * .09
+            box((mx + .64 + (i % 3) * .115, my + .05, z), (.105, .34, .075), M(random.choice(['B5654A', 'C4744F', '9E5238']), .9, bump=1.0), bev=.012)
+        box((mx + .755, my + .05, mz + 2.88), (.46, .44, .08), M(P['stone'], .9), bev=.025)
+        for i, r in enumerate((.12, .17, .22)):  # fumee
+            lump((mx + .8 + i * .22, my, mz + 3.15 + i * .36), (r, r * .8, r * .8), M('FFF6EC', 1, emit=.25, bump=0, alpha=.55), amp=.2)
+        # porte arrondie, planches et poignee
+        box((mx, my - .98, mz + .46), (.52, .08, .86), porte, bev=.03)
+        cyl((mx, my - .98, mz + .88), .26, .08, porte, rot=(math.pi / 2, 0, 0))
+        torus((mx, my - 1.02, mz + .88), .27, .04, poutre, rot=(math.pi / 2, 0, 0))
+        for x in (-.13, 0, .13):
+            box((mx + x, my - 1.03, mz + .52), (.012, .02, .86), poutre, bev=.003)
+        cyl((mx, my - 1.03, mz + .88), .1, .03, lumiere, rot=(math.pi / 2, 0, 0))
+        ball((mx + .16, my - 1.06, mz + .46), .04, M('E0A93C', .3))
+        box((mx, my - 1.12, mz + .04), (.75, .32, .1), pierre[1], bev=.03)
+        cyl((mx + .38, my - 1.04, mz + .92), .055, .13, lumiere)
+        cyl((mx + .38, my - 1.04, mz + 1.02), .08, .06, poutre, r2=.01)
+        volet = M('F4F8FF' if hiver else {'printemps': '8FB8B0', 'automne': '6F7A2E'}.get(decor, '5F8F8A'), .75, bump=.7)
+        for dx in (-.81, .81):
+            box((mx + dx, my - .98, mz + .92), (.42, .07, .46), lumiere, bev=.03)
+            box((mx + dx, my - 1.03, mz + .92), (.035, .03, .46), poutre, bev=.008)
+            box((mx + dx, my - 1.03, mz + .92), (.44, .03, .035), poutre, bev=.008)
+            box((mx + dx, my - 1.02, mz + 1.17), (.54, .09, .06), poutre, bev=.015)
+            for sx in (-1, 1):
+                box((mx + dx + sx * .3, my - 1.01, mz + .92), (.15, .06, .48), volet, bev=.02)
+                for h in (.78, .92, 1.06):
+                    box((mx + dx + sx * .3, my - 1.05, mz + h), (.11, .02, .02), poutre, bev=.004)
+            box((mx + dx, my - 1.07, mz + .62), (.58, .17, .12), porte, bev=.03)
+            for i in range(9):
+                x = mx + dx - .24 + i * .06
+                ball((x, my - 1.12, mz + .71 + random.uniform(-.015, .03)), .045,
+                     M('F4F8FF' if hiver else random.choice([f_[0] for f_ in P['flowers']]), .8))
+                ball((x, my - 1.08, mz + .67), .04, M('5F8A2C', .9))
+        if not hiver:  # lierre sur un angle
+            feuille = leafpad(M('6F9A2E', .85, bump=.6), n=12, r=.12, ls=.09)
+            for i in range(60):
+                inst(feuille, (mx - 1.25 + random.uniform(-.06, .24) * (1 - i / 80), my - .98, mz + i * .025), s=random.uniform(.6, 1.0))
 
     # le chemin continue jusqu'a la porte
     pierres = [pebble(M(P['stone'], .85, bump=.6), s) for s in (1.0, .85, 1.15)]

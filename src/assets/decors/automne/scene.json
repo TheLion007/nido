@@ -1,0 +1,138 @@
+{
+ "chats": {
+  "left": 33.516,
+  "top": 62.639,
+  "width": 17.07,
+  "height": 14.028,
+  "x": 43.5,
+  "y": 72
+ },
+ "ver-de-terre": {
+  "left": 17.578,
+  "top": 62.222,
+  "width": 12.734,
+  "height": 14.792,
+  "x": 25.5,
+  "y": 73
+ },
+ "rose-blanche": {
+  "left": 22.812,
+  "top": 57.708,
+  "width": 13.359,
+  "height": 18.333,
+  "x": 33,
+  "y": 73
+ },
+ "citrouilles": {
+  "left": 27.734,
+  "top": 49.583,
+  "width": 13.164,
+  "height": 11.458,
+  "x": 35.5,
+  "y": 58.0
+ },
+ "tas-de-feuilles": {
+  "left": 35.273,
+  "top": 55.972,
+  "width": 13.008,
+  "height": 11.736,
+  "x": 42.5,
+  "y": 64.0
+ },
+ "herisson": {
+  "left": 61.602,
+  "top": 43.194,
+  "width": 5.82,
+  "height": 6.042,
+  "x": 64.5,
+  "y": 48.0
+ },
+ "panier-de-pommes": {
+  "left": 26.016,
+  "top": 43.333,
+  "width": 4.766,
+  "height": 5.208,
+  "x": 29.0,
+  "y": 48.0
+ },
+ "epouvantail": {
+  "left": 26.758,
+  "top": 37.5,
+  "width": 12.305,
+  "height": 15.069,
+  "x": 35.0,
+  "y": 50.0
+ },
+ "champignons-rouges": {
+  "left": 73.672,
+  "top": 61.597,
+  "width": 14.922,
+  "height": 15.347,
+  "x": 82.5,
+  "y": 73.0
+ },
+ "banc-d-automne": {
+  "left": 62.109,
+  "top": 42.639,
+  "width": 17.188,
+  "height": 14.028,
+  "x": 73.0,
+  "y": 54.0
+ },
+ "renard": {
+  "left": 51.758,
+  "top": 42.153,
+  "width": 10.586,
+  "height": 11.944,
+  "x": 59.0,
+  "y": 52.0
+ },
+ "ecureuil": {
+  "left": 48.125,
+  "top": 54.514,
+  "width": 9.961,
+  "height": 12.639,
+  "x": 55.0,
+  "y": 65.0
+ },
+ "hibou": {
+  "left": 17.969,
+  "top": 48.125,
+  "width": 10.312,
+  "height": 12.222,
+  "x": 25.0,
+  "y": 58.0
+ },
+ "tonneau": {
+  "left": 39.492,
+  "top": 47.431,
+  "width": 9.961,
+  "height": 12.361,
+  "x": 46.0,
+  "y": 57.0
+ },
+ "lanterne-citrouille": {
+  "left": 57.695,
+  "top": 47.778,
+  "width": 9.297,
+  "height": 10.417,
+  "x": 64.0,
+  "y": 56.0
+ },
+ "panier-de-noisettes": {
+  "left": 48.398,
+  "top": 66.736,
+  "width": 8.047,
+  "height": 10.556,
+  "x": 53.0,
+  "y": 74.0
+ },
+ "brouette-de-courges": {
+  "left": 61.914,
+  "top": 54.931,
+  "width": 14.688,
+  "height": 15.486,
+  "x": 71.0,
+  "y": 67.0
+ }
+}

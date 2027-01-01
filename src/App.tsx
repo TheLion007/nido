@@ -1,7 +1,9 @@
+import { invoke } from "@tauri-apps/api/core";
 import { useCallback, useEffect, useState } from "react";
 import Breathing from "./components/Breathing";
 import Menu, { Page } from "./components/Menu";
 import YouTube from "./components/YouTube";
+import SeedToast from "./components/SeedToast";
 import { isLow } from "./components/Mood";
 import Zen, { ZenStep } from "./components/Zen";
 import Scene from "./garden/Scene";
@@ -12,13 +14,14 @@ import Daily from "./pages/Daily";
 import GardenPage from "./pages/GardenPage";
 import Help from "./pages/Help";
 import Report from "./pages/Report";
+import Settings from "./pages/Settings";
 import TasksPage from "./pages/TasksPage";
 import Today from "./pages/Today";
 import { loadStyle } from "./prefs";
 
 export default function App() {
   const [ready, setReady] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState("");
   const [page, setPage] = useState<Page>("aujourdhui");
   const [motion, setMotion] = useState(true);
   const [breathing, setBreathing] = useState(false);
@@ -48,7 +51,7 @@ export default function App() {
       setReady(true);
     })().catch((e) => {
       console.error(e);
-      setFailed(true);
+      setFailed(String(e));
     });
     const onLeave = () => void stopSessions();
     window.addEventListener("beforeunload", onLeave);
@@ -65,13 +68,31 @@ export default function App() {
   return (
     <>
       <Scene garden={garden} />
-      {failed && <p className="notice glass">Nido n’arrive pas à ouvrir ses données. Ferme puis relance l’appli.</p>}
+      {failed &&
+        (failed.includes("dossier introuvable") ? (
+          <div className="notice glass">
+            <p>Je ne trouve plus le dossier de tes données. Une clé ou un disque débranché ?</p>
+            <p className="path">{failed.replace(/^.*?introuvable : /, "")}</p>
+            <div className="row">
+              <button className="primary" onClick={() => window.location.reload()}>Réessayer</button>
+              <button
+                className="soft"
+                onClick={async () => invoke("data_use", { folder: (await invoke<{ path: string }>("data_usual")).path })}
+              >
+                Revenir au dossier habituel
+              </button>
+            </div>
+          </div>
+        ) : (
+          <p className="notice glass">Nido n’arrive pas à ouvrir ses données. Ferme puis relance l’appli.</p>
+        ))}
       {ready && (
         <div className={zen ? "layout away" : "layout"}>
           <Menu
             page={shown}
             onPage={setPage}
             help={help}
+            seeds={garden.seeds}
             onZen={() => setZen("breathe")}
             motion={motion}
             onMotion={(on) => {
@@ -98,6 +119,8 @@ export default function App() {
               <GardenPage garden={garden} />
             ) : shown === "quotidien" ? (
               <Daily />
+            ) : shown === "parametres" ? (
+              <Settings />
             ) : (
               <Report />
             )}
@@ -105,6 +128,7 @@ export default function App() {
           <YouTube open={music} onClose={() => setMusic(false)} />
         </div>
       )}
+      <SeedToast />
       {breathing && <Breathing onClose={closeBreathing} />}
       {zen && <Zen from={zen} onClose={closeZen} />}
     </>
