@@ -1,0 +1,123 @@
+import { FormEvent, useCallback, useEffect, useState } from "react";
+import {
+  getSetting,
+  Project,
+  projects,
+  saveProject,
+  Session,
+  setSetting,
+  startSession,
+  stopSessions,
+  todaySessions,
+  touchSession,
+} from "../db/repo";
+
+function clock(ms: number) {
+  const s = Math.max(0, Math.floor(ms / 1000));
+  return [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map((n) => String(n).padStart(2, "0")).join(":");
+}
+
+export default function ProjectTimer({ onYouTube }: { onYouTube: () => void }) {
+  const [list, setList] = useState<Project[]>([]);
+  const [current, setCurrent] = useState<Project | null>(null);
+  const [sessions, setSessions] = useState<Session[]>([]);
+  const [editing, setEditing] = useState(false);
+  const [name, setName] = useState("");
+  const [category, setCategory] = useState<Project["category"]>("work");
+  const [, setTick] = useState(0);
+
+  const reload = useCallback(async () => {
+    const all = await projects();
+    const id = await getSetting("current_project");
+    const found = all.find((p) => p.id === id) ?? null;
+    setList(all);
+    setCurrent(found);
+    setSessions(found ? await todaySessions(found.id) : []);
+  }, []);
+  useEffect(() => {
+    reload();
+  }, [reload]);
+
+  const running = sessions.some((s) => !s.ended_at);
+  useEffect(() => {
+    if (!running) return;
+    let n = 0;
+    const id = setInterval(() => {
+      setTick((t) => t + 1);
+      if (++n % 20 === 0) touchSession();
+    }, 1000);
+    return () => clearInterval(id);
+  }, [running]);
+
+  const total = sessions.reduce(
+    (sum, s) => sum + (s.ended_at ? Date.parse(s.ended_at) : Date.now()) - Date.parse(s.started_at),
+    0,
+  );
+
+  async function toggle() {
+    if (!current) return setEditing(true);
+    if (running) await stopSessions();
+    else await startSession(current.id);
+    await reload();
+  }
+
+  async function choose(e: FormEvent) {
+    e.preventDefault();
+    if (!name.trim()) return;
+    await stopSessions();
+    await setSetting("current_project", await saveProject(name.trim(), category));
+    setEditing(false);
+    await reload();
+  }
+
+  function openEditor() {
+    setName(current?.name ?? "");
+    setCategory(current?.category ?? "work");
+    setEditing(!editing);
+  }
+
+  return (
+    <section className="timer glass">
+      <h3>Ton temps de projet</h3>
+      <button className="chip" onClick={openEditor} aria-expanded={editing}>
+        {current ? `${current.name} · ${current.category === "work" ? "travail" : "jeu"}` : "Choisir un projet"}
+      </button>
+      {editing && (
+        <form onSubmit={choose}>
+          <input
+            list="projects"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="Nom du projet"
+            aria-label="Nom du projet"
+            maxLength={40}
+            autoFocus
+          />
+          <datalist id="projects">
+            {list.map((p) => (
+              <option key={p.id} value={p.name} />
+            ))}
+          </datalist>
+          <div className="row" role="radiogroup" aria-label="Catégorie">
+            {(["work", "play"] as const).map((c) => (
+              <label key={c} className="radio">
+                <input type="radio" checked={category === c} onChange={() => setCategory(c)} />
+                {c === "work" ? "Travail" : "Jeu"}
+              </label>
+            ))}
+            <button className="soft">Garder</button>
+          </div>
+        </form>
+      )}
+      <div className="clock">{clock(total)}</div>
+      <div className="row">
+        <button className="soft" onClick={toggle}>
+          {running ? "❚❚ Pause" : "▶ Commencer"}
+        </button>
+        <button className="soft" onClick={onYouTube}>
+          Connecter YouTube
+        </button>
+      </div>
+    </section>
+  );
+}

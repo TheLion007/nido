@@ -1,0 +1,9 @@
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+*.db
+references/
+outils/jardin3d/sortie/
+jardins-3d/
+captures/
