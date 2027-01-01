@@ -238,7 +238,6 @@ Mon dossier d’images|My image folder|Mi carpeta de imágenes|Mein Bilderordner
 Objets précédents|Previous objects|Objetos anteriores|Vorherige Objekte
 Objets suivants|Next objects|Objetos siguientes|Nächste Objekte
 Tu as la dernière version. Rien à faire.|You have the latest version. Nothing to do.|Tienes la última versión. No hay que hacer nada.|Du hast die neueste Version. Nichts zu tun.
-Une nouvelle version t’attend, quand tu voudras.|A new version is waiting, whenever you like.|Hay una versión nueva, cuando quieras.|Eine neue Version wartet, wann du magst.
 Aucune version publiée pour le moment.|No published version for now.|Por ahora no hay ninguna versión publicada.|Zurzeit ist keine Version veröffentlicht.
 Impossible de vérifier pour l’instant. Nido marche très bien sans internet.|Can’t check right now. Nido works fine without the internet.|Ahora no se puede comprobar. Nido funciona muy bien sin internet.|Gerade nicht prüfbar. Nido läuft auch ohne Internet gut.
 Ça n’a pas marché : {x}. Tes données n’ont pas bougé.|That didn’t work: {x}. Your data hasn’t moved.|No ha funcionado: {x}. Tus datos siguen igual.|Das hat nicht geklappt: {x}. Deine Daten sind unverändert.
@@ -253,9 +252,21 @@ Langue|Language|Idioma|Sprache
 Mises à jour|Updates|Actualizaciones|Updates
 Tu as Nido {x}.|You have Nido {x}.|Tienes Nido {x}.|Du hast Nido {x}.
 Je regarde…|Looking…|Mirando…|Ich schaue nach…
-Vérifier s’il y a du nouveau|Check for something new|Comprobar si hay novedades|Nach Neuem suchen
-Voir la version {x}|See version {x}|Ver la versión {x}|Version {x} ansehen
-Nido ne regarde que quand tu le demandes, et n’envoie rien sur toi.|Nido only checks when you ask, and sends nothing about you.|Nido solo comprueba cuando lo pides y no envía nada sobre ti.|Nido schaut nur nach, wenn du es willst, und sendet nichts über dich.
+Vérifier|Check|Comprobar|Prüfen
+Me prévenir toute seule|Let me know automatically|Avisarme automáticamente|Automatisch Bescheid geben
+Une nouvelle version|A new version|Una versión nueva|Eine neue Version
+Nido {x} t’attend, quand tu voudras.|Nido {x} is waiting, whenever you like.|Nido {x} te espera, cuando quieras.|Nido {x} wartet, wann du magst.
+Nido {x} est prêt. Tes données ne bougent pas.|Nido {x} is ready. Your data stays where it is.|Nido {x} está listo. Tus datos no se mueven.|Nido {x} ist bereit. Deine Daten bleiben, wo sie sind.
+Télécharger|Download|Descargar|Herunterladen
+Téléchargement en cours…|Downloading…|Descargando…|Wird heruntergeladen…
+Redémarrer et installer|Restart and install|Reiniciar e instalar|Neu starten und installieren
+Installation… Nido va se rouvrir tout seul.|Installing… Nido will reopen by itself.|Instalando… Nido se abrirá solo.|Wird installiert… Nido öffnet sich von selbst wieder.
+Plus tard|Later|Más tarde|Später
+Le téléchargement s’est interrompu. Tu peux réessayer quand tu veux.|The download was interrupted. You can try again whenever you like.|La descarga se ha interrumpido. Puedes reintentarlo cuando quieras.|Der Download wurde unterbrochen. Versuch es wieder, wann du magst.
+Le fichier reçu n’est pas le bon. Rien n’a été installé.|The file received is not the right one. Nothing was installed.|El archivo recibido no es el correcto. No se ha instalado nada.|Die empfangene Datei ist nicht die richtige. Nichts wurde installiert.
+La copie de secours n’a pas pu être faite. Rien n’a été installé.|The backup copy could not be made. Nothing was installed.|No se ha podido hacer la copia de seguridad. No se ha instalado nada.|Die Sicherungskopie ging nicht. Nichts wurde installiert.
+La mise à jour n’a pas marché. Nido reste comme il était.|The update didn’t work. Nido stays as it was.|La actualización no ha funcionado. Nido sigue como estaba.|Das Update hat nicht geklappt. Nido bleibt, wie es war.
+Nido demande seulement à GitHub le numéro de la dernière version. Rien de toi n’est envoyé.|Nido only asks GitHub for the latest version number. Nothing about you is sent.|Nido solo pregunta a GitHub el número de la última versión. No se envía nada sobre ti.|Nido fragt GitHub nur nach der neuesten Versionsnummer. Über dich wird nichts gesendet.
 Tes données|Your data|Tus datos|Deine Daten
 Un fichier à garder au chaud, ou à emporter sur un autre ordinateur.|A file to keep safe, or to take to another computer.|Un archivo para guardar o llevar a otro ordenador.|Eine Datei zum Aufheben oder für einen anderen Computer.
 Exporter mes données|Export my data|Exportar mis datos|Daten exportieren

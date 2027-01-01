@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { getDb, inTauri } from "../db";
 import { Backup, makeBackup, readBackup, restore } from "../db/backup";
 import { today } from "../db/repo";
-import { Check, checkForUpdate, VERSION } from "../update";
+import { UpdateSteps } from "../components/UpdateNotice";
+import { canUpdate, lookForUpdate, setAuto, useUpdates, VERSION } from "../updates";
 
 interface Folder {
   path: string;
@@ -12,15 +13,8 @@ interface Folder {
   has_data: boolean;
 }
 
-const ANSWERS: Record<Check["state"], string> = {
-  latest: tr("Tu as la dernière version. Rien à faire."),
-  newer: tr("Une nouvelle version t’attend, quand tu voudras."),
-  none: tr("Aucune version publiée pour le moment."),
-  offline: tr("Impossible de vérifier pour l’instant. Nido marche très bien sans internet."),
-};
-
 export default function Settings() {
-  const [check, setCheck] = useState<Check | "searching" | null>(null);
+  const updates = useUpdates();
   const [message, setMessage] = useState("");
   const [folder, setFolder] = useState<Folder | null>(null);
   const [target, setTarget] = useState<Folder | null>(null);
@@ -45,11 +39,6 @@ export default function Settings() {
       setBusy(false);
     }
   }
-
-  const search = async () => {
-    setCheck("searching");
-    setCheck(await checkForUpdate());
-  };
 
   const exportData = () =>
     doing(async () => {
@@ -121,22 +110,26 @@ export default function Settings() {
         </div>
       </section>
 
-      <section className="glass card">
-        <h2>{tr("Mises à jour")}</h2>
-        <p>{tr("Tu as Nido {x}.", { x: VERSION })}</p>
-        <div className="row">
-          <button className="primary" disabled={check === "searching"} onClick={search}>
-            {check === "searching" ? tr("Je regarde…") : tr("Vérifier s’il y a du nouveau")}
-          </button>
-          {check && check !== "searching" && check.state === "newer" && (
-            <button className="soft" onClick={() => (inTauri ? invoke("open_releases") : undefined)}>
-              {tr("Voir la version {x}", { x: check.version })}
-            </button>
+      {canUpdate && (
+        <section className="glass card">
+          <h2>{tr("Mises à jour")}</h2>
+          <p>{tr("Tu as Nido {x}.", { x: VERSION })}</p>
+          <label className="switch">
+            <input type="checkbox" checked={updates.auto} onChange={(e) => setAuto(e.target.checked)} />
+            <span>{tr("Me prévenir toute seule")}</span>
+          </label>
+          {updates.status === "uptodate" && <p role="status">{tr("Tu as la dernière version. Rien à faire.")}</p>}
+          <UpdateSteps state={updates} />
+          {!["available", "downloading", "ready", "installing"].includes(updates.status) && (
+            <div className="row">
+              <button className="soft" disabled={updates.status === "checking"} onClick={lookForUpdate}>
+                {updates.status === "checking" ? tr("Je regarde…") : tr("Vérifier")}
+              </button>
+            </div>
           )}
-        </div>
-        {check && check !== "searching" && <p role="status">{ANSWERS[check.state]}</p>}
-        <small>{tr("Nido ne regarde que quand tu le demandes, et n’envoie rien sur toi.")}</small>
-      </section>
+          <small>{tr("Nido demande seulement à GitHub le numéro de la dernière version. Rien de toi n’est envoyé.")}</small>
+        </section>
+      )}
 
       <section className="glass card">
         <h2>{tr("Tes données")}</h2>

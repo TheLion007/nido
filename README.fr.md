@@ -12,7 +12,7 @@ Un grand jardin 3D en pâte à modeler, et par-dessus, seulement ce dont tu as b
 - Le jardin ne régresse jamais.
 
 Gratuite et sans compte, sans clé d'API. Tes données restent sur ton ordinateur.
-Nido marche hors ligne ; seul le lecteur YouTube a besoin d'internet.
+Nido marche hors ligne ; seuls le lecteur YouTube et les mises à jour ont besoin d'internet.
 
 ## Un accueil à ta façon
 
@@ -59,7 +59,7 @@ Cinq décors : été, printemps, automne, hiver et japonais.
 - **Aide** : elle n'apparaît que les jours où tu choisis « angoissé » ou « pas bien ».
   Respiration, bulles, journal intime et personne de confiance.
 - **Jardin zen** : toujours accessible en bas du menu.
-- **Paramètres** : vérifier s'il y a une nouvelle version, exporter et importer tes données,
+- **Paramètres** : les mises à jour, exporter et importer tes données,
   choisir le dossier où elles sont rangées, et la langue :
   français, anglais, espagnol ou allemand.
 
@@ -67,13 +67,23 @@ Nido ne remplace pas une aide. N'hésite pas à contacter une personne de confia
 
 ## Installer
 
-Télécharge `Nido_0.3.0_x64-setup.exe` sur la page « Releases » de ce dépôt, puis lance-le.
+Télécharge `Nido_0.4.0_x64-setup.exe` sur la page « Releases » de ce dépôt, puis lance-le.
 Nido est pour Windows ; la version mobile n'existe pas encore. L'installateur n'est pas signé : Windows peut afficher
 « Windows a protégé votre ordinateur » (« Informations complémentaires », puis « Exécuter quand même »).
 Nido utilise WebView2, déjà présent sur Windows 11 ; s'il manque, l'installateur le télécharge.
 
 Tes données sont dans `%APPDATA%\app.nido.desktop` (le fichier `nido.db`), ou dans le dossier choisi
 dans les Paramètres. Pour les sauvegarder, utilise « Exporter mes données ».
+
+## Mises à jour
+
+Nido regarde s'il y a du nouveau peu après le lancement, puis toutes les 4 heures ; ça se coupe dans les Paramètres.
+Il demande seulement à GitHub la dernière version : rien de toi n'est envoyé. Rien n'est téléchargé ni installé
+sans un clic, et une copie de tes données est gardée (dossier `sauvegardes`, à côté de tes données) avant
+l'installation. Les mises à jour sont signées, et Nido refuse un fichier dont la signature ne correspond pas.
+Les versions 0.3.0 et plus anciennes ne se mettent pas à jour seules : installe la 0.4.0 à la main une fois.
+
+Pour publier une version, voir [docs/publier.md](docs/publier.md).
 
 ## Serveur et version mobile
 

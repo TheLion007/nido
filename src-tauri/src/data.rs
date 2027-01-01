@@ -1,4 +1,4 @@
-//! Les données : où elles sont rangées, les copies, et le lien vers les nouvelles versions.
+//! Les données : où elles sont rangées, et les copies de secours.
 //! Rien n'est jamais effacé ici : un fichier gênant est seulement renommé.
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -8,7 +8,6 @@ use tauri_plugin_dialog::DialogExt;
 
 const DB: &str = "nido.db";
 const CHOICE: &str = "dossier.txt";
-const RELEASES: &str = "https://github.com/TheLion007/nido/releases";
 
 /// Le dossier habituel de Nido (%APPDATA%\<identifiant>), connu avant même le lancement.
 pub struct Home(pub PathBuf);
@@ -145,19 +144,13 @@ pub async fn import_open(app: AppHandle, title: String, filter: String) -> Resul
     fs::read_to_string(path).map(Some).map_err(|e| e.to_string())
 }
 
-/// Copie de secours écrite avant de remplacer les données.
+/// Copie de secours écrite avant de remplacer les données ou d'installer une mise à jour.
 #[tauri::command]
-pub fn backup_write(contents: String, home: tauri::State<Home>) -> Result<String, String> {
+pub fn backup_write(contents: String, update: Option<bool>, home: tauri::State<Home>) -> Result<String, String> {
     let dir = home.folder().join("sauvegardes");
     fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
-    let path = dir.join(format!("avant-import-{}.json", stamp()));
+    let what = if update == Some(true) { "maj" } else { "import" };
+    let path = dir.join(format!("avant-{what}-{}.json", stamp()));
     fs::write(&path, contents).map_err(|e| e.to_string())?;
     Ok(path.display().to_string())
-}
-
-/// Ouvre la page des versions dans ton navigateur. Aucune autre adresse n'est acceptée.
-#[tauri::command]
-pub fn open_releases() -> Result<(), String> {
-    std::process::Command::new("explorer").arg(RELEASES).spawn().map_err(|e| e.to_string())?;
-    Ok(())
 }

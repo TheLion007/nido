@@ -12,7 +12,7 @@ A big modelling-clay 3D garden, and on top of it, only what you need.
 - The garden never goes backwards.
 
 Free, with no account and no API key. Your data stays on your computer.
-Nido works offline; only the YouTube player needs the internet.
+Nido works offline; only the YouTube player and updates need the internet.
 
 Available in **English, French, Spanish and German**.
 
@@ -58,19 +58,29 @@ Five scenes: summer, spring, autumn, winter and Japanese.
 - **Help**: it only appears on days when you pick "anxious" or "not great".
   Breathing, bubbles, a private journal and a trusted person.
 - **Zen garden**: always at the bottom of the menu.
-- **Settings**: language, check for a new version, export and import your data, choose where it is stored.
+- **Settings**: language, updates, export and import your data, choose where it is stored.
 
 Nido does not replace real help. Please reach out to someone you trust.
 
 ## Install
 
-Download `Nido_0.3.0_x64-setup.exe` from this repository's "Releases" page and run it.
+Download `Nido_0.4.0_x64-setup.exe` from this repository's "Releases" page and run it.
 Nido is for Windows; there is no mobile version yet. The installer is not signed: Windows may show
 "Windows protected your PC" ("More info", then "Run anyway").
 Nido uses WebView2, already present on Windows 11; if it is missing, the installer downloads it.
 
 Your data is in `%APPDATA%\app.nido.desktop` (the `nido.db` file), or in the folder chosen in Settings.
 To back it up, use "Export my data".
+
+## Updates
+
+Nido looks for a new version shortly after it starts, then every 4 hours; you can turn this off in Settings.
+It only asks GitHub for the latest version: nothing about you is sent. Nothing is downloaded or installed
+without a click, and a copy of your data is saved (in the `sauvegardes` folder, next to your data) before
+installing. Updates are signed, and Nido refuses a file whose signature does not match.
+Versions 0.3.0 and older do not update themselves: install 0.4.0 by hand once.
+
+To publish a version, see [docs/publier.md](docs/publier.md) (in French).
 
 ## Server and mobile version
 

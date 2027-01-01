@@ -1,3 +1,4 @@
+import UpdateNotice from "./components/UpdateNotice";
 import { tr } from "./lang";
 import { invoke } from "@tauri-apps/api/core";
 import { useCallback, useEffect, useState } from "react";
@@ -89,6 +90,8 @@ export default function App() {
         ))}
       {ready && (
         <div className={zen ? "layout away" : "layout"}>
+          {/* Jamais dans le jardin zen, ni sur la page du journal. */}
+          {!zen && shown !== "aide" && <UpdateNotice />}
           <Menu
             page={shown}
             onPage={setPage}

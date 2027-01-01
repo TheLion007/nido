@@ -1,0 +1,55 @@
+# Publication : quand un tag v* est poussé, construit l'installateur Windows signé pour les
+# mises à jour et publie la release avec latest.json.
+# L'installateur n'a pas de certificat Windows (voir le README : SmartScreen).
+name: Release (Windows installer)
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write # créer la release et y joindre les fichiers
+
+jobs:
+  windows-installer:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: The tag must match the version
+        run: node scripts/check-version.mjs "${{ github.ref_name }}"
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - run: npm ci
+
+      - name: Build the signed installer
+        run: npm run tauri build -- --config src-tauri/tauri.release.conf.json
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+
+      - name: Write latest.json
+        run: node scripts/latest-json.mjs "https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}"
+
+      - name: Publish to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Nido ${{ github.ref_name }}
+          body_path: docs/release-notes/${{ github.ref_name }}.md
+          files: |
+            src-tauri/target/release/bundle/nsis/Nido_*-setup.exe
+            src-tauri/target/release/bundle/nsis/Nido_*-setup.exe.sig
+            src-tauri/target/release/bundle/nsis/latest.json
+          fail_on_unmatched_files: true

@@ -44,6 +44,8 @@ pub fn run() {
     tauri::Builder::default()
         .manage(home)
         .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
+        .plugin(tauri_plugin_process::init())
         .plugin(
             tauri_plugin_sql::Builder::default()
                 .add_migrations(&database, migrations)
@@ -61,8 +63,7 @@ pub fn run() {
             data::data_use,
             data::export_save,
             data::import_open,
-            data::backup_write,
-            data::open_releases
+            data::backup_write
         ])
         .run(context)
         .expect("Nido n'a pas pu démarrer");
