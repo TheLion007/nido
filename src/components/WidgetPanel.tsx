@@ -61,7 +61,7 @@ export default function WidgetPanel(props: {
           </button>
         ))}
       </div>
-      <p>Attrape un widget pour le déplacer, tire son coin pour l’agrandir.</p>
+      <p>Attrape un widget pour le déplacer, tire un bord ou un coin pour changer sa taille.</p>
       <div className="row between">
         <button className="quiet" onClick={props.onReset}>
           Remettre à leur place

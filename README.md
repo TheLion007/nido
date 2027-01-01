@@ -16,7 +16,7 @@ Nido marche hors ligne ; seul le lecteur YouTube a besoin d'internet.
 
 - **Aujourd'hui** : trois tâches, un verre d'eau, ton humeur (jamais obligatoire), la respiration
   et un chronomètre de projet facultatif.
-  Tu choisis les widgets affichés (« Mes widgets »), tu les poses où tu veux, tu les agrandis par le coin,
+  Tu choisis les widgets affichés (« Mes widgets »), tu les poses où tu veux, tu les étires en largeur et en hauteur,
   et tu prends le style et la couleur qui te vont. Les cartes de la page Tâches se déplacent aussi.
 - **Tâches** : Aujourd'hui, Cette semaine, Quand tu veux, et on glisse une tâche de l'un à l'autre. Nido propose un jour avec des règles
   simples, sans IA.

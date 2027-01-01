@@ -17,10 +17,15 @@ export interface Place {
   y: number;
 }
 
+export interface Size {
+  w?: number;
+  h?: number;
+}
+
 /** La disposition d’une page : les places choisies, les tailles et ce qui est caché. */
 export interface Layout {
   places: Record<string, Place | undefined>;
-  sizes: Record<string, number | undefined>;
+  sizes: Record<string, Size | undefined>;
   hidden: string[];
 }
 
@@ -43,7 +48,8 @@ export async function loadLayout(key: string, layout: Layout): Promise<Layout> {
   try {
     const saved = JSON.parse((await getSetting(key)) ?? "{}") as Partial<Layout>;
     Object.assign(layout.places, saved.places);
-    Object.assign(layout.sizes, saved.sizes);
+    // Les anciens réglages de taille (un simple nombre) sont ignorés.
+    for (const [id, size] of Object.entries(saved.sizes ?? {})) if (typeof size === "object") layout.sizes[id] = size;
     layout.hidden = saved.hidden ?? [];
   } catch {
     // Réglage illisible : on repart de la disposition d’origine.
